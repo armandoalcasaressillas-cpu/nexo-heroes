@@ -12,10 +12,21 @@ Commit: https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/15cf727
 
 ## Módulo 4 · Primer proyecto React y Vite
 
-Archivo y símbolo:
+Requisito: laboratorio Vite ejecutable que consuma el catálogo y comparta tipos o componentes con la app Next.js; explicar las diferencias de build.
+
+Archivo y símbolo: labs/vite/src/TarjetaHeroe.tsx (TarjetaHeroe, props heroe/onReclutar), labs/vite/src/App.tsx (App, estado seleccionado), packages/dominio/tipos.ts (Heroe, tipo compartido)
+
 Prueba o captura:
-Qué aprendí:
-Pendiente:
+
+![Héroe seleccionado](capturas/4-1-seleccion.png)
+
+![npm run build](capturas/4-1-build.png)
+
+Commit: 
+
+Qué aprendí: TarjetaHeroe recibe datos por props y avisa al padre con un callback; el estado queda en App. Con HMR, Vite reemplaza solo el módulo editado y conserva el estado. Diferencia de build: `vite build` genera un sitio estático (dist/index.html con <div id="root"> vacío + un bundle JS) y todo se renderiza en el navegador (CSR). `next build` genera .next/ con páginas prerenderizadas (SSG), rutas renderizadas en el servidor (SSR) y JS dividido por ruta; el HTML ya llega con contenido y luego se hidrata. Vite se sirve desde cualquier hosting estático; Next necesita un servidor Node para SSR.
+
+Pendiente: importar Heroe desde packages/dominio en apps/web (paso 15) para demostrar el tipo compartido.
 
 ## Módulo 3 · TypeScript profundizado
 
