@@ -8,7 +8,7 @@ Requisito: elegir un gestor, conservar un solo lockfile y documentar instalació
 Archivo y símbolo: docs/instalacion.md (sección "Gestor elegido: npm"), package-lock.json, .gitignore
 Prueba o captura: docs/capturas/3-5-terminal.png (npm ci + build) y docs/capturas/3-5-catalogo.png (18 héroes)
 Qué aprendí: npm ci instala exactamente el lockfile y falla si no coincide con package.json. pnpm puede importar package-lock.json, pero Yarn 1 no lee el lockfile v3 de npm, así que mezclar gestores rompe la reproducibilidad.
-Pendiente: enlace al commit.
+Commit: https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/15cf727
 
 ## Módulo 4 · Primer proyecto React y Vite
 
