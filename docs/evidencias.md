@@ -22,7 +22,7 @@ Prueba o captura:
 
 ![npm run build](capturas/4-1-build.png)
 
-Commit: 
+Commit: https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/2a5aa370dabb6276fe1e6dedae8b531deb417230
 
 Qué aprendí: TarjetaHeroe recibe datos por props y avisa al padre con un callback; el estado queda en App. Con HMR, Vite reemplaza solo el módulo editado y conserva el estado. Diferencia de build: `vite build` genera un sitio estático (dist/index.html con <div id="root"> vacío + un bundle JS) y todo se renderiza en el navegador (CSR). `next build` genera .next/ con páginas prerenderizadas (SSG), rutas renderizadas en el servidor (SSR) y JS dividido por ruta; el HTML ya llega con contenido y luego se hidrata. Vite se sirve desde cualquier hosting estático; Next necesita un servidor Node para SSR.
 
