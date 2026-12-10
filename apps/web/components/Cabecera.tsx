@@ -50,7 +50,7 @@ export function Cabecera() {
         NEXO
       </Link>
       <nav aria-label="Principal">
-        {enlaces.map((enlace) => (
+        {enlaces.map(enlace => (
           <Link key={enlace.href} href={enlace.href} aria-current={actual(enlace.href)}>
             {enlace.texto}
           </Link>

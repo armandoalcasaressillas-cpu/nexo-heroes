@@ -112,7 +112,7 @@ export function PanelEquipo({ misionId, mision, heroes }: Props) {
       <p className="kicker">
         Misión {misionId} · {ids.length} de 4 héroes
       </p>
-      <p>
+      <p className="cifras-panel">
         Presupuesto {costeTotal(integrantes)} / {mision.presupuesto} · Potencia {potenciaTotal(integrantes)} /{" "}
         {mision.objetivo} · Roles: {mision.rolesRequeridos.join(" + ")}
       </p>
@@ -169,7 +169,7 @@ export function PanelEquipo({ misionId, mision, heroes }: Props) {
           </p>
         )}
 
-        <button type="submit" disabled={isSubmitting}>
+        <button type="submit" className="boton-primario" disabled={isSubmitting}>
           {isSubmitting ? "Guardando…" : "Guardar equipo"}
         </button>
       </form>

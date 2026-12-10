@@ -1,14 +1,15 @@
 // Autenticación del paso 19 contra /auth de la API docente.
 // El token se guarda solo en memoria (Context); nunca en localStorage, cookies ni URL.
 
-export type Credenciales={usuario:string;clave:string};
+export type Credenciales = { usuario: string; clave: string };
 export type Usuario = { id: number; usuario: string; rol: "operador" | "coordinador" };
 export type Sesion = { token: string; expiraEn: string; usuario: Usuario };
 export type ErrorApi = Error & { status: number; codigo?: string };
 
-const API =
-  ((typeof process !== "undefined" && process.env.NEXT_PUBLIC_NEXO_API) ||
-    "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2").replace(/\/+$/, "");
+const API = (
+  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_NEXO_API) ||
+  "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2"
+).replace(/\/+$/, "");
 
 // Error HTTP → Error con status numérico y el mensaje de la API. Fallo de red → el rechazo
 // de fetch se propaga sin status. Así la interfaz distingue «credenciales malas» de «sin conexión».
@@ -35,15 +36,23 @@ async function enviar(ruta: string, opciones: RequestInit): Promise<Response> {
 function esUsuario(valor: unknown): valor is Usuario {
   const u = valor as Usuario;
   return (
-    typeof u === "object" && u !== null &&
-    Number.isInteger(u.id) && typeof u.usuario === "string" &&
+    typeof u === "object" &&
+    u !== null &&
+    Number.isInteger(u.id) &&
+    typeof u.usuario === "string" &&
     (u.rol === "operador" || u.rol === "coordinador")
   );
 }
 
 function esSesion(valor: unknown): valor is Sesion {
   const s = valor as Sesion;
-  return typeof s === "object" && s !== null && typeof s.token === "string" && typeof s.expiraEn === "string" && esUsuario(s.usuario);
+  return (
+    typeof s === "object" &&
+    s !== null &&
+    typeof s.token === "string" &&
+    typeof s.expiraEn === "string" &&
+    esUsuario(s.usuario)
+  );
 }
 
 // Datos externos: se validan antes de usarlos. Forma inesperada → Error sin status.

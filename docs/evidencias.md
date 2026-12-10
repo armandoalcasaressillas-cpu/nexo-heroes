@@ -581,13 +581,20 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 ## Módulo 6 · Profesionalización frontend
 
-**Requisito:** README ejecutable, decisiones técnicas, historial de commits, PR revisado, licencia de recursos, registro de incidencias y demostración.
+**Requisito:** README ejecutable, decisiones técnicas, historial de commits, PR revisado, licencia de recursos, registro de incidencias y demostración de cinco minutos con una mejora realizada tras feedback.
 
 **Dónde:**
 
-- `README.md` → instalación, scripts, estructura, configuración de prueba sin credenciales y licencia de recursos.
-- Decisiones: `docs/decisiones/0001-nextjs-para-la-app-final.md`, `docs/rendering.md`, `docs/formatos.md`.
+- `README.md` → instalación de raíz y `apps/web`, scripts, estructura, configuración de prueba sin credenciales y licencia de recursos.
+- Decisiones: `docs/decisiones/0001-nextjs-para-la-app-final.md`, `docs/rendering.md`, `docs/formatos.md`, `docs/performance.md`, `docs/despliegue.md`, `docs/ia.md`.
 - Historial: un commit por paso en `main`; PR revisados #1 a #3 (captura `3-8-pr.png`).
-- Incidencias resueltas: error de lint set-state-in-effect (paso 13), `.env.example` ignorado por el `.gitignore` de Next (paso 15), commit `f989395` con mensaje equivocado (contiene el tema 4.6).
+- `docs/incidencias.md` → ocho incidencias con causa y solución, y la mejora hecha tras el feedback.
+- `docs/defensa.md` → guion de la demostración de cinco minutos.
+- `packages/dominio/revisarEntrega.ts` → `revisarEntrega(evidencias)`; `scripts/revisarEvidencias.ts` con el índice de los 29 pasos → `{ lista: true, faltantes: [] }`.
+- `tests/revisarEntrega.test.ts` → ausentes, campos vacíos, duplicados y orden.
 
-**Pendiente:** demostración de cinco minutos y `revisarEntrega` (paso 29).
+**Cómo se comprueba:** `npx tsx scripts/revisarEvidencias.ts` devuelve `{ lista: true, faltantes: [] }`; `npm test` incluye `tests/revisarEntrega.test.ts`. Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** `revisarEntrega` solo revisa la forma del índice (exactamente una evidencia por paso con ruta, símbolo y prueba), y por eso lo uso como lista de control y no como garantía: una ruta escrita no prueba que el archivo exista ni que la prueba pase. Un paso repetido lo marco como pendiente porque dos evidencias distintas para el mismo paso suelen indicar que una quedó vieja. El registro de incidencias lo mantuve con causa y solución porque varios errores (la configuración de Vercel, el `.gitignore` de Next) se repetirían en otra entrega si no quedaran escritos.
+
+**Commit:** (enlace al commit de este paso)

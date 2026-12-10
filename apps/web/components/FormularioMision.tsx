@@ -11,7 +11,10 @@ const ROLES = ["Vanguardia", "Control", "Soporte"] as const;
 export function FormularioMision({ lugares }: { lugares: { id: number; nombre: string }[] }) {
   const { sesion, limpiarSesion } = useSesion();
   const [estado, setEstado] = useState<
-    { tipo: "inactivo" } | { tipo: "enviando" } | { tipo: "creada"; mision: MisionCreada } | { tipo: "error"; texto: string }
+    | { tipo: "inactivo" }
+    | { tipo: "enviando" }
+    | { tipo: "creada"; mision: MisionCreada }
+    | { tipo: "error"; texto: string }
   >({ tipo: "inactivo" });
 
   if (!sesion) {
@@ -57,7 +60,13 @@ export function FormularioMision({ lugares }: { lugares: { id: number; nombre: s
       </label>
       <label>
         Lugar
-        <select name="lugarId">{lugares.map((l) => <option key={l.id} value={l.id}>{l.nombre}</option>)}</select>
+        <select name="lugarId">
+          {lugares.map(l => (
+            <option key={l.id} value={l.id}>
+              {l.nombre}
+            </option>
+          ))}
+        </select>
       </label>
       <label>
         Presupuesto (1 a 1000)
@@ -69,7 +78,7 @@ export function FormularioMision({ lugares }: { lugares: { id: number; nombre: s
       </label>
       <fieldset>
         <legend>Roles requeridos</legend>
-        {ROLES.map((rol) => (
+        {ROLES.map(rol => (
           <label key={rol}>
             <input type="checkbox" name="roles" value={rol} /> {rol}
           </label>

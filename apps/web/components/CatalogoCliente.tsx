@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Heroe, Rol } from "../../../packages/dominio/tipos";
 import { filtrarPorNombre, filtrarPorRol } from "../../../packages/dominio/filtrar";
 import { leerFiltros, serializarFiltros } from "../../../packages/dominio/filtros";
-import { EnlaceHeroe } from "./EnlaceHeroe";
+import { TarjetaHeroe } from "./TarjetaHeroe";
 
 const ROLES = ["Todos", "Vanguardia", "Control", "Soporte"] as const;
 
@@ -32,10 +32,10 @@ function Filtrable({ heroes }: { heroes: Heroe[] }) {
       <div className="filtros">
         <label>
           Buscar agente
-          <input type="search" value={nombre} onChange={(e) => cambiar(e.target.value, rol)} />
+          <input type="search" value={nombre} onChange={e => cambiar(e.target.value, rol)} />
         </label>
         <div role="group" aria-label="Filtrar por rol">
-          {ROLES.map((opcion) => {
+          {ROLES.map(opcion => {
             const valor = opcion === "Todos" ? "" : opcion;
             return (
               <button key={opcion} type="button" aria-pressed={rol === valor} onClick={() => cambiar(nombre, valor)}>
@@ -51,13 +51,11 @@ function Filtrable({ heroes }: { heroes: Heroe[] }) {
       {visibles.length === 0 ? (
         <p>Ningún héroe coincide con la búsqueda.</p>
       ) : (
-        <ul className="lista-heroes">
-          {visibles.map((heroe) => (
-            <li key={heroe.id}>
-              <EnlaceHeroe heroe={heroe} /> · {heroe.rol} · {heroe.coste} créditos
-            </li>
+        <div className="lista-tarjetas">
+          {visibles.map(heroe => (
+            <TarjetaHeroe key={heroe.id} heroe={heroe} />
           ))}
-        </ul>
+        </div>
       )}
     </>
   );

@@ -22,7 +22,9 @@ export function BriefingMision({ misionId }: { misionId: number }) {
 
   return (
     <section className="briefing" aria-labelledby="titulo-briefing">
-      <h2 id="titulo-briefing">Briefing (GraphQL)</h2>
+      <p className="kicker" id="titulo-briefing">
+        Briefing de la misión
+      </p>
       {estado.tipo === "cargando" && <p role="status">Consultando la misión…</p>}
       {estado.tipo === "error" && (
         <div role="alert">
@@ -43,14 +45,14 @@ export function BriefingMision({ misionId }: { misionId: number }) {
           <p>
             <strong>{estado.mision.nombre}</strong> · Lugar: {estado.mision.lugar.nombre}
           </p>
-          <p>Héroes con los roles requeridos (sugeridos):</p>
-          <ul>
+          <div className="chips">
+            Sugeridos por rol:
             {estado.mision.heroes.map(h => (
-              <li key={h.id}>
+              <span key={h.id} className="chip">
                 {h.nombre} · {h.rol}
-              </li>
+              </span>
             ))}
-          </ul>
+          </div>
         </>
       )}
     </section>

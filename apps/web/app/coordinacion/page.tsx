@@ -1,5 +1,4 @@
 import { FormularioMision } from "../../components/FormularioMision";
-import { Pendiente } from "../../components/Pendiente";
 import { API_NEXO } from "../../lib/config";
 import { cargarCatalogoServidor } from "../../lib/catalogoServidor";
 
@@ -13,9 +12,6 @@ export default async function Coordinacion() {
       <p className="kicker">Vista de coordinación</p>
       <h1>Publicar misión</h1>
       <FormularioMision lugares={lugares} />
-      <Pendiente pasos={[20]} titulo="Validación por campo">
-        Valida con Zod y muestra los errores junto a cada campo (paso 20).
-      </Pendiente>
     </main>
   );
 }

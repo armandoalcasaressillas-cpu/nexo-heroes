@@ -1,0 +1,68 @@
+/* Tarjeta de héroe: solo tokens (sin colores ni px escritos a mano). */
+.tarjeta {
+  display: grid;
+  gap: var(--espacio-2);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-3);
+  transition:
+    border-color var(--duracion) var(--curva),
+    transform var(--duracion) var(--curva),
+    box-shadow var(--duracion) var(--curva);
+}
+.tarjeta:hover {
+  border-color: var(--color-borde-fuerte);
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-tarjeta);
+}
+.seleccionada {
+  border-color: var(--color-acento);
+}
+.retrato {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radio-sm);
+  background-repeat: no-repeat;
+}
+.rol {
+  color: var(--color-acento);
+  font-size: var(--texto-xs);
+  letter-spacing: var(--interletrado-kicker);
+  text-transform: uppercase;
+}
+.nombre {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  margin: 0;
+}
+.nombre a {
+  color: var(--color-texto);
+  text-decoration: none;
+}
+.coste {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-1);
+  margin: 0;
+  font-size: var(--texto-xs);
+}
+.estadisticas dt {
+  color: var(--color-texto-tenue);
+}
+.estadisticas dd {
+  margin: 0;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta {
+    transition: none;
+  }
+  .tarjeta:hover {
+    transform: none;
+  }
+}

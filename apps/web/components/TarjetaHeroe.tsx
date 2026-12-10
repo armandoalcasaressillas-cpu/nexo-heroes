@@ -5,6 +5,7 @@ import type { Heroe } from "../lib/servicios";
 import { useEquipo } from "../context/equipo";
 import { MAXIMO_INTEGRANTES } from "../../../packages/dominio/equipoReducer";
 import { EnlaceHeroe } from "./EnlaceHeroe";
+import styles from "./TarjetaHeroe.module.css";
 
 type Props = {
   heroe: Heroe;
@@ -36,14 +37,16 @@ export function TarjetaHeroe({ heroe }: Props) {
   const lleno = ids.length >= MAXIMO_INTEGRANTES;
 
   return (
-    <article className={enEquipo ? "tarjeta-heroe seleccionada" : "tarjeta-heroe"}>
-      {heroe.arte && <div className="retrato" role="img" aria-label={heroe.nombre} style={estiloRetrato(heroe.arte)} />}
-      <small>{heroe.rol}</small>
-      <h3>
+    <article className={`${styles.tarjeta} ${enEquipo ? styles.seleccionada : ""}`}>
+      {heroe.arte && (
+        <div className={styles.retrato} role="img" aria-label={heroe.nombre} style={estiloRetrato(heroe.arte)} />
+      )}
+      <small className={styles.rol}>{heroe.rol}</small>
+      <h3 className={styles.nombre}>
         <EnlaceHeroe heroe={heroe} />
       </h3>
-      <p>{heroe.coste} créditos</p>
-      <dl className="estadisticas">
+      <p className={styles.coste}>{heroe.coste} créditos</p>
+      <dl className={styles.estadisticas}>
         {ESTADISTICAS.map(([clave, etiqueta]) => (
           <div key={clave}>
             <dt>{etiqueta}</dt>
@@ -56,7 +59,12 @@ export function TarjetaHeroe({ heroe }: Props) {
           Retirar
         </button>
       ) : (
-        <button type="button" disabled={lleno} onClick={() => despachar({ tipo: "añadir", id: heroe.id })}>
+        <button
+          type="button"
+          className="boton-primario"
+          disabled={lleno}
+          onClick={() => despachar({ tipo: "añadir", id: heroe.id })}
+        >
           {lleno ? "Equipo completo" : "Reclutar"}
         </button>
       )}

@@ -1,5 +1,4 @@
 import { CatalogoCliente } from "../../components/CatalogoCliente";
-import { Pendiente } from "../../components/Pendiente";
 import { API_NEXO } from "../../lib/config";
 import { cargarCatalogoServidor } from "../../lib/catalogoServidor";
 import { validarCatalogo } from "../../../../packages/dominio/estado";
@@ -14,9 +13,6 @@ export default async function Catalogo() {
       <p className="kicker">Arsenal de héroes</p>
       <h1>Catálogo</h1>
       <CatalogoCliente heroes={heroes} />
-      <Pendiente pasos={[17, 25, 36]} titulo="Tarjetas de héroe">
-        Reemplaza la lista por tarjetas con retrato y botón Reclutar; usa la caché del paso 25.
-      </Pendiente>
     </main>
   );
 }

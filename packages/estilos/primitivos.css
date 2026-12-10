@@ -1,0 +1,23 @@
+/* Tokens primitivos: el nombre describe el color, no su uso. Ningún componente los usa directamente. */
+:root {
+  --nexo-tinta-900: #0c181a; /* fondo de la app */
+  --nexo-tinta-850: #10262a; /* superficie elevada */
+  --nexo-tinta-800: #142426; /* superficie de tarjetas */
+  --nexo-tinta-700: #1b3134; /* superficie al pasar el cursor */
+  --nexo-pino-600: #31483e; /* fondo de chips */
+  --nexo-pino-500: #304243; /* borde suave */
+  --nexo-pino-400: #4a6354; /* borde de campos */
+  --nexo-salvia-400: #6d897a; /* borde fuerte */
+  --nexo-niebla-300: #aebfbc; /* texto tenue */
+  --nexo-niebla-200: #ced9d5; /* texto suave */
+  --nexo-hueso-100: #eef1e8; /* texto principal */
+  --nexo-lima-300: #c9ee85; /* acento principal */
+  --nexo-lima-200: #d3efaa; /* acento al pasar el cursor */
+  --nexo-oliva-900: #142320; /* texto sobre acento */
+  --nexo-oro-300: #d5b97c; /* acento de la formación */
+  --nexo-oro-200: #e6cf9c; /* acento dorado al pasar el cursor */
+  --nexo-coral-300: #ff9e8a; /* errores */
+  --nexo-menta-300: #9fe0b8; /* éxito */
+  --nexo-fuente-texto: "DM Sans", system-ui, sans-serif;
+  --nexo-fuente-titulo: "Space Grotesk", system-ui, sans-serif;
+}

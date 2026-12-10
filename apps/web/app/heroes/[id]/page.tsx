@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Pendiente } from "../../../components/Pendiente";
 import { obtenerHeroe, type ErrorApi } from "../../../lib/servicios";
 import { ESTADISTICAS } from "../../../../../packages/dominio/resumir";
 
@@ -23,23 +22,36 @@ export default async function ExpedienteHeroe({ params }: Props) {
     throw e;
   });
 
+  const arte = heroe.arte;
+  const retrato = arte
+    ? {
+        backgroundImage: `url(${arte.retrato})`,
+        backgroundSize: `${arte.columnas * 100}% ${arte.filas * 100}%`,
+        backgroundPosition: `${(arte.columna / Math.max(arte.columnas - 1, 1)) * 100}% ${(arte.fila / Math.max(arte.filas - 1, 1)) * 100}%`,
+      }
+    : undefined;
+
   return (
     <main className="pagina">
       <Link href="/catalogo">← Volver al catálogo</Link>
-      <p className="kicker">{heroe.rol}</p>
-      <h1>{heroe.nombre}</h1>
-      <p>{heroe.coste} créditos</p>
-      <dl>
-        {ESTADISTICAS.map(({ clave, etiqueta }) => (
-          <div key={clave}>
-            <dt>{etiqueta}</dt>
-            <dd>{heroe[clave]}</dd>
+      <div className="expediente" style={{ marginTop: "var(--espacio-5)" }}>
+        {retrato && (
+          <div className="retrato-grande" role="img" aria-label={`Retrato de ${heroe.nombre}`} style={retrato} />
+        )}
+        <div className="superficie">
+          <p className="kicker">Expediente · {heroe.rol}</p>
+          <h1>{heroe.nombre}</h1>
+          <p>{heroe.coste} créditos</p>
+          <div className="cifras">
+            {ESTADISTICAS.map(({ clave, etiqueta }) => (
+              <div key={clave}>
+                <strong>{heroe[clave]}</strong>
+                <span>{etiqueta}</span>
+              </div>
+            ))}
           </div>
-        ))}
-      </dl>
-      <Pendiente pasos={[36]} titulo="Retrato y estilos">
-        Agrega el retrato del atlas con estilos de tokens (paso 36).
-      </Pendiente>
+        </div>
+      </div>
     </main>
   );
 }

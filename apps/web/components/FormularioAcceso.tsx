@@ -26,8 +26,12 @@ export function FormularioAcceso() {
     evento.preventDefault();
     const formulario = new FormData(evento.currentTarget);
     // El botón pulsado decide la acción (submitter).
-    const accion = (evento.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "registrar" ? "registrar" : "ingresar";
-    const datos = { usuario: String(formulario.get("usuario") ?? "").trim(), clave: String(formulario.get("clave") ?? "") };
+    const accion =
+      (evento.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "registrar" ? "registrar" : "ingresar";
+    const datos = {
+      usuario: String(formulario.get("usuario") ?? "").trim(),
+      clave: String(formulario.get("clave") ?? ""),
+    };
     setEnviando(accion);
     setError("");
     try {

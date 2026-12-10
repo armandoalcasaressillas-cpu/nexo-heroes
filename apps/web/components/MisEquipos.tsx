@@ -32,12 +32,18 @@ type Datos =
 function mensajeDeError(e: unknown): string {
   const error = e as Partial<ErrorApi>;
   switch (error.status) {
-    case 400: return `Datos no válidos: ${error.message}`;
-    case 401: return "Tu sesión terminó. Vuelve a ingresar.";
-    case 403: return "Acceso denegado.";
-    case 404: return "No encontrado (puede ser de otra cuenta o ya no existe).";
-    case 409: return `Conflicto: ${error.message}. Si el equipo tiene asignaciones, elimínalas primero.`;
-    default: return error.status ? `Error ${error.status}: ${error.message}` : "Sin conexión con la API.";
+    case 400:
+      return `Datos no válidos: ${error.message}`;
+    case 401:
+      return "Tu sesión terminó. Vuelve a ingresar.";
+    case 403:
+      return "Acceso denegado.";
+    case 404:
+      return "No encontrado (puede ser de otra cuenta o ya no existe).";
+    case 409:
+      return `Conflicto: ${error.message}. Si el equipo tiene asignaciones, elimínalas primero.`;
+    default:
+      return error.status ? `Error ${error.status}: ${error.message}` : "Sin conexión con la API.";
   }
 }
 
@@ -53,8 +59,8 @@ export function MisEquipos({ heroes, misiones }: Props) {
   const [editando, setEditando] = useState<Equipo | null>(null);
   const [detalle, setDetalle] = useState<Asignacion | null>(null);
 
-  const nombreHeroe = (id: number) => heroes.find((h) => h.id === id)?.nombre ?? `#${id}`;
-  const nombreMision = (id: number) => misiones.find((m) => m.id === id)?.nombre ?? `Misión ${id}`;
+  const nombreHeroe = (id: number) => heroes.find(h => h.id === id)?.nombre ?? `#${id}`;
+  const nombreMision = (id: number) => misiones.find(m => m.id === id)?.nombre ?? `Misión ${id}`;
 
   const recargar = useCallback(async () => {
     try {
@@ -102,7 +108,13 @@ export function MisEquipos({ heroes, misiones }: Props) {
     return (
       <div role="alert">
         <p>{datos.mensaje}</p>
-        <button type="button" onClick={() => { setDatos({ estado: "cargando" }); void recargar(); }}>
+        <button
+          type="button"
+          onClick={() => {
+            setDatos({ estado: "cargando" });
+            void recargar();
+          }}
+        >
           Reintentar
         </button>
       </div>
@@ -158,22 +170,26 @@ export function MisEquipos({ heroes, misiones }: Props) {
           </p>
         ) : (
           <ul className="lista-equipos">
-            {equipos.map((equipo) => (
+            {equipos.map(equipo => (
               <li key={equipo.id}>
                 <strong>{equipo.nombre}</strong> · {equipo.integrantes.map(nombreHeroe).join(", ")} · coste{" "}
                 {equipo.coste} · potencia {equipo.potencia} · {equipo.roles.join(", ")}
                 {editando?.id === equipo.id ? (
-                  <form onSubmit={(e) => guardarNombre(e, equipo)}>
+                  <form onSubmit={e => guardarNombre(e, equipo)}>
                     <label>
                       Nombre del equipo
                       <input name="nombre" defaultValue={editando.nombre} required minLength={3} maxLength={60} />
                     </label>
                     <button type="submit">Guardar cambios</button>
-                    <button type="button" onClick={() => setEditando(null)}>Cancelar</button>
+                    <button type="button" onClick={() => setEditando(null)}>
+                      Cancelar
+                    </button>
                   </form>
                 ) : (
                   <div className="acciones">
-                    <button type="button" onClick={() => abrirEdicion(equipo.id)}>Editar</button>
+                    <button type="button" onClick={() => abrirEdicion(equipo.id)}>
+                      Editar
+                    </button>
                     <button
                       type="button"
                       disabled={formacion.length < 2}
@@ -187,7 +203,10 @@ export function MisEquipos({ heroes, misiones }: Props) {
                     >
                       Usar formación actual
                     </button>
-                    <button type="button" onClick={() => ejecutar(() => eliminarEquipo(token, equipo.id), "Equipo eliminado")}>
+                    <button
+                      type="button"
+                      onClick={() => ejecutar(() => eliminarEquipo(token, equipo.id), "Equipo eliminado")}
+                    >
                       Eliminar
                     </button>
                   </div>
@@ -204,11 +223,23 @@ export function MisEquipos({ heroes, misiones }: Props) {
           <form onSubmit={asignar} className="acciones">
             <label>
               Equipo
-              <select name="equipoId">{equipos.map((e) => <option key={e.id} value={e.id}>{e.nombre}</option>)}</select>
+              <select name="equipoId">
+                {equipos.map(e => (
+                  <option key={e.id} value={e.id}>
+                    {e.nombre}
+                  </option>
+                ))}
+              </select>
             </label>
             <label>
               Misión
-              <select name="misionId">{misiones.map((m) => <option key={m.id} value={m.id}>{m.nombre}</option>)}</select>
+              <select name="misionId">
+                {misiones.map(m => (
+                  <option key={m.id} value={m.id}>
+                    {m.nombre}
+                  </option>
+                ))}
+              </select>
             </label>
             <button type="submit">Asignar</button>
           </form>
@@ -217,19 +248,27 @@ export function MisEquipos({ heroes, misiones }: Props) {
           <p>Sin asignaciones.</p>
         ) : (
           <ul className="lista-asignaciones">
-            {asignaciones.map((a) => (
+            {asignaciones.map(a => (
               <li key={a.id}>
-                <form onSubmit={(e) => guardarAsignacion(e, a)} className="acciones">
+                <form onSubmit={e => guardarAsignacion(e, a)} className="acciones">
                   <label>
                     Equipo
                     <select name="equipoId" defaultValue={a.equipoId}>
-                      {equipos.map((e) => <option key={e.id} value={e.id}>{e.nombre}</option>)}
+                      {equipos.map(e => (
+                        <option key={e.id} value={e.id}>
+                          {e.nombre}
+                        </option>
+                      ))}
                     </select>
                   </label>
                   <label>
                     Misión
                     <select name="misionId" defaultValue={a.misionId}>
-                      {misiones.map((m) => <option key={m.id} value={m.id}>{m.nombre}</option>)}
+                      {misiones.map(m => (
+                        <option key={m.id} value={m.id}>
+                          {m.nombre}
+                        </option>
+                      ))}
                     </select>
                   </label>
                   <button type="submit">Guardar asignación</button>
@@ -245,7 +284,10 @@ export function MisEquipos({ heroes, misiones }: Props) {
                   >
                     Ver
                   </button>
-                  <button type="button" onClick={() => ejecutar(() => eliminarAsignacion(token, a.id), "Asignación eliminada")}>
+                  <button
+                    type="button"
+                    onClick={() => ejecutar(() => eliminarAsignacion(token, a.id), "Asignación eliminada")}
+                  >
                     Quitar asignación
                   </button>
                 </form>

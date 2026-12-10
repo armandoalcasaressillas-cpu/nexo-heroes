@@ -1,0 +1,29 @@
+/* Tokens semánticos: el nombre dice para qué sirve. Un cambio de marca se hace aquí. */
+:root {
+  --color-fondo: var(--nexo-tinta-900);
+  --color-superficie: var(--nexo-tinta-800);
+  --color-superficie-alta: var(--nexo-tinta-850);
+  --color-superficie-hover: var(--nexo-tinta-700);
+  --color-chip: var(--nexo-pino-600);
+  --color-borde: var(--nexo-pino-500);
+  --color-borde-fuerte: var(--nexo-salvia-400);
+  --color-campo-borde: var(--nexo-pino-400);
+  --color-texto: var(--nexo-hueso-100);
+  --color-texto-suave: var(--nexo-niebla-200);
+  --color-texto-tenue: var(--nexo-niebla-300);
+  --color-acento: var(--nexo-lima-300);
+  --color-acento-hover: var(--nexo-lima-200);
+  --color-foco: var(--nexo-lima-300);
+  --color-sobre-acento: var(--nexo-oliva-900);
+  --color-error: var(--nexo-coral-300);
+  --color-exito: var(--nexo-menta-300);
+  --fuente-texto: var(--nexo-fuente-texto);
+  --fuente-titulo: var(--nexo-fuente-titulo);
+}
+
+/* Dentro de la formación el acento pasa a dorado sin tocar ningún componente. */
+.tema-formacion {
+  --color-acento: var(--nexo-oro-300);
+  --color-acento-hover: var(--nexo-oro-200);
+  --color-foco: var(--nexo-oro-200);
+}

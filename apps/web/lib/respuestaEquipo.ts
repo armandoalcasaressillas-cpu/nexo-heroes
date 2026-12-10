@@ -24,7 +24,7 @@ export function esEquipo(valor: unknown): valor is Equipo {
     noNegativoFinito(e.coste) &&
     noNegativoFinito(e.potencia) &&
     Array.isArray(e.roles) &&
-    e.roles.every((r) => typeof r === "string")
+    e.roles.every(r => typeof r === "string")
   );
 }
 

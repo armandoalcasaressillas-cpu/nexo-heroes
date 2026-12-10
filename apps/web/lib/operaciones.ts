@@ -13,9 +13,10 @@ export type Equipo = {
 export type Asignacion = { id: number; usuarioId: number; equipoId: number; misionId: number };
 export type ErrorApi = Error & { status: number; codigo?: string };
 
-const API =
-  ((typeof process !== "undefined" && process.env.NEXT_PUBLIC_NEXO_API) ||
-    "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2").replace(/\/+$/, "");
+const API = (
+  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_NEXO_API) ||
+  "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2"
+).replace(/\/+$/, "");
 
 // Petición autenticada. `cuerpo` se envía como JSON (POST, PUT, PATCH).
 // 204 → undefined SIN leer JSON (no hay cuerpo). Error HTTP → Error con status y mensaje de la API.

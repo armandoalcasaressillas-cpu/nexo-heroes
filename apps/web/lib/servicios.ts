@@ -1,7 +1,7 @@
 // Servicios web del paso 17: catálogo público (GET) y creación de equipos (POST con token).
 // Archivo autocontenido: el editor del taller lo comprueba sin otros módulos.
 
-export type EntradaEquipo={nombre:string;integrantes:number[]};
+export type EntradaEquipo = { nombre: string; integrantes: number[] };
 
 export type Heroe = {
   id: number;
@@ -14,15 +14,22 @@ export type Heroe = {
   arte?: { retrato: string; cuerpoCompleto?: string; columna: number; fila: number; columnas: number; filas: number };
 };
 export type Pagina<T> = { count: number; next: string | null; previous: string | null; results: T[] };
-export type Equipo = EntradaEquipo & { id: number; usuarioId: number; coste: number; potencia: number; roles: string[] };
+export type Equipo = EntradaEquipo & {
+  id: number;
+  usuarioId: number;
+  coste: number;
+  potencia: number;
+  roles: string[];
+};
 
 // Error HTTP con status numérico y el mensaje que envía la API ({ error: { mensaje } }).
 export type ErrorApi = Error & { status: number; codigo?: string };
 
 // Base de la API v2. En Next.js sale de NEXT_PUBLIC_NEXO_API (.env.local / Vercel).
-const API =
-  ((typeof process !== "undefined" && process.env.NEXT_PUBLIC_NEXO_API) ||
-    "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2").replace(/\/+$/, "");
+const API = (
+  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_NEXO_API) ||
+  "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2"
+).replace(/\/+$/, "");
 
 async function pedir<T>(ruta: string, opciones?: RequestInit): Promise<T> {
   const respuesta = await fetch(`${API}${ruta}`, opciones); // un fallo de red rechaza aquí y se propaga

@@ -12,7 +12,7 @@ export const equipoSchema = z.object({
     .array(z.number().int().positive("Cada integrante debe ser un héroe válido"))
     .min(2, "Elige al menos 2 héroes")
     .max(4, "Máximo 4 héroes")
-    .refine((ids) => new Set(ids).size === ids.length, "No repitas héroes"),
+    .refine(ids => new Set(ids).size === ids.length, "No repitas héroes"),
 });
 
 export type DatosEquipo = z.infer<typeof equipoSchema>;
@@ -22,7 +22,7 @@ export type DatosEquipo = z.infer<typeof equipoSchema>;
 export function leerFormulario(form: FormData) {
   const datos = {
     nombre: String(form.get("nombre") ?? ""),
-    integrantes: form.getAll("integrantes").map((valor) => Number(valor)),
+    integrantes: form.getAll("integrantes").map(valor => Number(valor)),
   };
   return equipoSchema.safeParse(datos);
 }

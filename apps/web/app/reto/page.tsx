@@ -14,8 +14,8 @@ export default function Reto() {
         <li>El coste total no supera el presupuesto de la misión.</li>
         <li>Debe cubrir todos los roles requeridos.</li>
         <li>
-          Potencia = redondear la suma de (fuerza + inteligencia + velocidad) / 3 de sus integrantes, y debe alcanzar
-          el objetivo de la misión.
+          Potencia = redondear la suma de (fuerza + inteligencia + velocidad) / 3 de sus integrantes, y debe alcanzar el
+          objetivo de la misión.
         </li>
       </ul>
     </main>

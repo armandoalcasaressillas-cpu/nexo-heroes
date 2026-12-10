@@ -1,0 +1,117 @@
+/* Estilos base globales: solo usan tokens. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  line-height: var(--altura-linea);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulo);
+  font-weight: 500;
+  line-height: var(--altura-titulo);
+  letter-spacing: var(--interletrado-titulo);
+  margin: 0 0 var(--espacio-4);
+}
+h1 {
+  font-size: var(--texto-display);
+}
+h2 {
+  font-size: var(--texto-titulo);
+}
+
+a {
+  color: var(--color-acento);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: var(--espacio-1);
+}
+
+.kicker {
+  color: var(--color-acento);
+  font-size: var(--texto-xs);
+  letter-spacing: var(--interletrado-kicker);
+  text-transform: uppercase;
+  margin: 0 0 var(--espacio-3);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-sm);
+  padding: var(--espacio-2) var(--espacio-4);
+  transition:
+    background var(--duracion) var(--curva),
+    border-color var(--duracion) var(--curva);
+}
+button:hover:not(:disabled) {
+  border-color: var(--color-acento);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.boton-primario {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio-sm);
+  padding: var(--espacio-3) var(--espacio-5);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+.boton-primario:hover:not(:disabled) {
+  background: var(--color-acento-hover);
+}
+
+input,
+select,
+textarea {
+  background: var(--color-superficie-alta);
+  border: 1px solid var(--color-campo-borde);
+  border-radius: var(--radio-sm);
+  padding: var(--espacio-2) var(--espacio-3);
+}
+
+.superficie {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
