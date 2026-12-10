@@ -57,3 +57,6 @@ a {
 .tarjeta-heroe dd { margin: 0; font-weight: 600; }
 .paginacion { display: flex; gap: 12px; align-items: center; margin: 16px 0; }
 .panel-equipo form { display: grid; gap: 8px; margin: 12px 0; }
+.lista-equipos, .lista-asignaciones { display: grid; gap: 12px; padding: 0; list-style: none; }
+.lista-equipos li, .lista-asignaciones li { border: 1px solid #415755; border-radius: 10px; padding: 12px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 8px; }

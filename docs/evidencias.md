@@ -360,14 +360,25 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** Centralicé las peticiones en una función `pedir` que, cuando la respuesta no es exitosa, lee el mensaje que envía la API y lo lanza junto con el status; así la interfaz puede distinguir un 404 (mostrar «no encontrado»), un 401 (pedir inicio de sesión) y un fallo de red (sin status, ofrecer reintentar). La lista de la formación usa `obtenerHeroes` en el cliente porque el usuario cambia de página con botones, mientras que el expediente usa `obtenerHeroe` en el servidor para que el HTML llegue con los datos y la ruta funcione al recargarla.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/c0a2f06b61533db1b81c995ec9fa379ea634106b
 ## Módulo 5 · REST API
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** consumir páginas y detalle de héroes; crear, listar, consultar, editar y eliminar equipos y asignaciones con GET, POST, PUT o PATCH y DELETE; manejar 400, 401, 403, 404 y 409, y respuestas 204 sin cuerpo.
 
+**Dónde:**
+- `apps/web/lib/operaciones.ts` → los doce métodos y `pedir` (204 sin JSON, errores con status y mensaje).
+- `apps/web/components/MisEquipos.tsx` → lista, Editar/Guardar cambios (PATCH), Usar formación actual (PUT), Eliminar (DELETE), Asignar (POST), Guardar asignación (PATCH o PUT), Ver (GET por id), Quitar asignación; `mensajeDeError` por status.
+- Páginas y detalle de héroes: `apps/web/lib/servicios.ts` (paso 17).
+
+**Cómo se comprueba:**
+
+![CRUD de equipos y error 409](capturas/5-2-equipos.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** Después de cada creación, edición o borrado vuelvo a pedir la lista a la API en lugar de modificar la lista local, porque el servidor recalcula coste, potencia y roles y puede rechazar el cambio; así la pantalla siempre muestra lo que realmente quedó guardado, a cambio de una petición extra. Al editar una asignación uso PATCH cuando solo cambia la misión y PUT cuando cambia el equipo, para enviar únicamente lo necesario y reservar el reemplazo completo para cuando de verdad cambia el recurso.
+
+**Commit:** 
 ## Módulo 5 · Autenticación y autorización
 
 Archivo y símbolo:
