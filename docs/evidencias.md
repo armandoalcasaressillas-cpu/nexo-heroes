@@ -305,6 +305,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** construir la app final con Next.js y registrar una decisión de arquitectura comparándolo con otra opción; incluir rutas, layouts, error y loading.
 
 **Dónde:**
+
 - `apps/web/app/layout.tsx` (layout raíz con cabecera y proveedores).
 - `apps/web/app/catalogo/page.tsx` (servidor) y `apps/web/app/heroes/[id]/page.tsx` (ruta dinámica, `notFound()`).
 - `apps/web/app/loading.tsx`, `error.tsx`, `not-found.tsx`, `heroes/[id]/not-found.tsx`.
@@ -326,6 +327,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** página SSG de información, catálogo SSR, composición con RSC y planificador CSR; documentar qué llega al HTML y qué JavaScript se hidrata.
 
 **Dónde:**
+
 - SSG: `apps/web/app/reto/page.tsx`.
 - SSR: `apps/web/lib/catalogoServidor.ts` → `cargarCatalogoServidor` (`cache: "no-store"`), usado en `apps/web/app/catalogo/page.tsx`.
 - RSC: `app/catalogo/page.tsx` (servidor) pasa `heroes` a `components/CatalogoCliente.tsx` (`"use client"`).
@@ -347,6 +349,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** obtenerHeroes(pagina), obtenerHeroe(id) y crearEquipo(token, datos) con GET /heroes?pagina, GET /heroes/{id} y POST /equipos; devolver los datos, controlar errores y conectar los métodos a tarjetas, detalle y formulario.
 
 **Dónde:**
+
 - `apps/web/lib/servicios.ts` → `obtenerHeroes`, `obtenerHeroe`, `crearEquipo` y `pedir` (errores con status y mensaje de la API).
 - Tarjetas: `apps/web/components/HeroesPaginados.tsx` (página, anterior/siguiente, carga, error, reintento) y `TarjetaHeroe.tsx`.
 - Detalle: `apps/web/app/heroes/[id]/page.tsx` (404 → not-found).
@@ -361,11 +364,13 @@ Editor del taller: los 3 casos en verde.
 **Decisión propia:** Centralicé las peticiones en una función `pedir` que, cuando la respuesta no es exitosa, lee el mensaje que envía la API y lo lanza junto con el status; así la interfaz puede distinguir un 404 (mostrar «no encontrado»), un 401 (pedir inicio de sesión) y un fallo de red (sin status, ofrecer reintentar). La lista de la formación usa `obtenerHeroes` en el cliente porque el usuario cambia de página con botones, mientras que el expediente usa `obtenerHeroe` en el servidor para que el HTML llegue con los datos y la ruta funcione al recargarla.
 
 **Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/c0a2f06b61533db1b81c995ec9fa379ea634106b
+
 ## Módulo 5 · REST API
 
 **Requisito:** consumir páginas y detalle de héroes; crear, listar, consultar, editar y eliminar equipos y asignaciones con GET, POST, PUT o PATCH y DELETE; manejar 400, 401, 403, 404 y 409, y respuestas 204 sin cuerpo.
 
 **Dónde:**
+
 - `apps/web/lib/operaciones.ts` → los doce métodos y `pedir` (204 sin JSON, errores con status y mensaje).
 - `apps/web/components/MisEquipos.tsx` → lista, Editar/Guardar cambios (PATCH), Usar formación actual (PUT), Eliminar (DELETE), Asignar (POST), Guardar asignación (PATCH o PUT), Ver (GET por id), Quitar asignación; `mensajeDeError` por status.
 - Páginas y detalle de héroes: `apps/web/lib/servicios.ts` (paso 17).
@@ -379,11 +384,13 @@ Editor del taller: los 3 casos en verde.
 **Decisión propia:** Después de cada creación, edición o borrado vuelvo a pedir la lista a la API en lugar de modificar la lista local, porque el servidor recalcula coste, potencia y roles y puede rechazar el cambio; así la pantalla siempre muestra lo que realmente quedó guardado, a cambio de una petición extra. Al editar una asignación uso PATCH cuando solo cambia la misión y PUT cuando cambia el equipo, para enviar únicamente lo necesario y reservar el reemplazo completo para cuando de verdad cambia el recurso.
 
 **Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/0a00d4c5e33fc5d26b2f5827cbfe67b1734a114e
+
 ## Módulo 5 · Autenticación y autorización
 
 **Requisito:** registrarUsuario, iniciarSesion, obtenerUsuarioActual y cerrarSesion con las rutas /auth; integrarlos con formularios y Context; comprobar carga, errores y cierre de sesión.
 
 **Dónde:**
+
 - `apps/web/lib/autenticacion.ts` → los cuatro métodos, tipos `Credenciales`, `Usuario`, `Sesion` y validación `esSesion`/`esUsuario`.
 - `apps/web/context/sesion.tsx` → `SesionProveedor` (token en memoria, confirmación con /auth/me, 401 limpia la sesión, descarta respuestas de una sesión cerrada).
 - `apps/web/components/FormularioAcceso.tsx` → Ingresar / Crear cuenta con carga y errores.
@@ -397,73 +404,117 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** El botón Salir solo limpia la sesión cuando la API confirma el cierre (204) o cuando el token ya no es válido (401); si la petición no llega por un fallo de red, mantengo la sesión y muestro «Reintentar salir», porque dar por cerrada una sesión cuyo token sigue activo en el servidor sería engañar al usuario. Además, el rol que muestra la interfaz se confirma con /auth/me y nunca se elige en el frontend: ocultar el enlace de coordinación es solo comodidad, y la prueba del script demuestra que la API responde 403 aunque un operador intente publicar.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/d3c9b5a49ddd4a0424bd56ffc154ba94eb55122a
+
 ## Módulo 5 · Formularios complejos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** React Hook Form y Zod con campos dinámicos de integrantes, validación de presupuesto/roles y errores por campo; enviar los datos a la API docente y mostrar sus errores de validación.
+
+**Dónde:**
+
+- `apps/web/lib/formulario.ts` → `equipoSchema` (nombre recortado de 3 a 60; integrantes `number[]` de 2 a 4 enteros positivos sin repetir) y `leerFormulario(form)` con `FormData.getAll` y `safeParse`.
+- `apps/web/lib/esquemaMision.ts` → `esquemaParaMision(heroes, mision)`: `superRefine` con presupuesto, roles requeridos y potencia de la misión.
+- `apps/web/components/PanelEquipo.tsx` → `useForm` + `zodResolver(esquema)`; integrantes dinámicos desde el Context; errores junto a «Nombre del equipo» y a «Integrantes»; `handleSubmit` solo envía datos válidos a `crearEquipo`; errores de la API en `errors.root.servidor`.
+- `tests/formulario.test.ts` → recorte, conversión de IDs y rechazos (límites, repetidos, no numéricos).
+
+**Cómo se comprueba:**
+
+![Errores por campo y reglas de la misión](capturas/5-7-errores.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** Separé el esquema en dos niveles: `equipoSchema` replica el contrato de la API (nombre e integrantes) y `esquemaParaMision` le agrega las reglas de la misión elegida con `superRefine`. Así el mismo esquema base sirve en `/equipos` y en cualquier misión, y los errores de presupuesto, roles o potencia aparecen junto a los integrantes antes de enviar, sin gastar una petición que la API rechazaría con 400. Los errores que sí llegan del servidor (401, 409, red) se muestran aparte, en `errors.root.servidor`, para no confundirlos con un campo mal escrito.
+
+**Commit:** (enlace al commit de este paso)
 
 ## Módulo 5 · APIs type-safe
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** cliente HTTP tipado para guardar equipos; modelar entradas, respuestas y errores; validar respuestas con Zod o type guard; demostrar una entrada rechazada por la API.
+
+**Dónde:**
+
+- `apps/web/lib/respuestaEquipo.ts` → type guard `esEquipo` e `interpretarEquipo` (resultado discriminado `{ ok, equipo } | { ok, error }`).
+- `apps/web/components/PanelEquipo.tsx` → valida la respuesta de `crearEquipo` antes de mostrarla y distingue formato inválido, rechazo HTTP y fallo de red.
+- `apps/web/lib/operaciones.ts` y `lib/servicios.ts` → tipos `Equipo`, `EntradaEquipo`, `ErrorApi` (status + mensaje).
+- Entrada rechazada: guardar sin sesión → «Error 401: Inicia sesión» (captura `5-1-formacion.png`); nombre de menos de 3 caracteres → 400.
+
+**Cómo se comprueba:**
+
+![Rechazo de la API al guardar](capturas/5-1-formacion.png)
+
+**Decisión propia:** Valido la respuesta con un type guard en lugar de convertirla con `as`, porque TypeScript no existe en ejecución: si la API devolviera un id como texto, un `as Equipo` lo dejaría pasar y el error aparecería más adelante en la interfaz. Con `interpretarEquipo` el fallo de formato se muestra en el momento y se distingue de un rechazo HTTP o de un problema de red.
+
+**Commit:** (enlace al commit de entrega)
 
 ## Módulo 5 · GraphQL
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** consultar misión, lugar y héroes con variables y ejecutar la mutación autenticada para asignar equipo; manejar `errors`.
+
+**Estado:** ausente en esta entrega.
+
+**Pendiente:** paso 22 (`apps/web/lib/consultas.ts` con `consultarMision` y `asignarEquipo`). Mientras tanto, la asignación se hace por REST con `crearAsignacion` en `/equipos`.
 
 ## Módulo 4 · Reactividad y signals
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Estado:** ausente en esta entrega.
+
+**Pendiente:** paso 23 (`labs/signals/src/presupuesto.ts` con `crearPresupuesto` y comparación con el Context del proyecto).
 
 ## Módulo 6 · WebAssembly
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Estado:** ausente en esta entrega.
+
+**Pendiente:** paso 24 (`wasm/potencia.wat`, fallback JavaScript y pruebas de paridad). La fórmula en JavaScript ya existe: `packages/dominio/resumir.ts` → `potenciaTotal`.
 
 ## Módulo 6 · Performance web
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Estado:** parcial (nivel 1–2).
+
+**Dónde:** datos medidos sin Lighthouse todavía: el bundle del laboratorio pasó de 142 kB a 229 kB (47 → 72 kB gzip) al agregar Zod (paso 3); el fixture inválido se carga con import dinámico como chunk aparte (captura `3-6-import-dinamico.png`); el catálogo de Next se carga en el servidor (HTML con contenido).
+
+**Pendiente:** paso 25 (`cacheCatalogo.ts`) y Lighthouse antes/después.
 
 ## Módulo 6 · Desarrollo asistido por IA
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** tres usos de IA con prompt, fragmento recibido, revisión humana y prueba; una sugerencia rechazada con motivo.
+
+**Dónde:**
+
+- `docs/ia.md` → tres usos (EstadoCarga + Zod, lint de set-state-in-effect, 204 en el CRUD) y la sugerencia rechazada.
+- `packages/dominio/normalizarIds.ts` → corrección de la propuesta `valor.map(Number).filter(Boolean)`.
+- `tests/normalizarIds.test.ts` → caso del enunciado y un caso que demuestra que la propuesta de IA falla.
+
+**Cómo se comprueba:** `npm test` incluye `tests/normalizarIds.test.ts`.
+
+**Decisión propia:** Rechacé la propuesta de la IA para normalizar IDs porque cambiaba el contrato: convertía el texto "2" y el booleano true en IDs válidos y aceptaba negativos y decimales. En una selección importada eso significa reclutar héroes que nadie eligió; por eso solo acepto valores que ya son enteros positivos y lo dejé fijado con una prueba que falla si alguien vuelve a la versión de la IA.
+
+**Commit:** (enlace al commit de entrega)
 
 ## Módulo 6 · CI/CD y DevOps
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** pipeline con instalación reproducible, lint, typecheck, pruebas y build; un fallo que bloquee y una ejecución verde; deploy vinculado.
+
+**Dónde:** `.github/workflows/ci.yml` → job `verificar` (npm ci, lint, typecheck, test, build) y job `web` (build de Next.js, depende de `verificar`).
+
+**Cómo se comprueba:** pestaña Actions del repositorio (enlace a la ejecución del commit de entrega).
+
+**Pendiente:** conservar una ejecución roja y vincular el despliegue de Vercel a los checks (paso 27–28).
 
 ## Módulo 6 · Despliegue en producción
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Estado:** ausente en esta entrega.
+
+**Pendiente:** paso 28 (Vercel con Root Directory `apps/web`, `NEXT_PUBLIC_NEXO_API`, prueba de humo, rollback y `docs/despliegue.md`).
 
 ## Módulo 6 · Profesionalización frontend
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** README ejecutable, decisiones técnicas, historial de commits, PR revisado, licencia de recursos, registro de incidencias y demostración.
+
+**Dónde:**
+
+- `README.md` → instalación, scripts, estructura, configuración de prueba sin credenciales y licencia de recursos.
+- Decisiones: `docs/decisiones/0001-nextjs-para-la-app-final.md`, `docs/rendering.md`, `docs/formatos.md`.
+- Historial: un commit por paso en `main`; PR revisados #1 a #3 (captura `3-8-pr.png`).
+- Incidencias resueltas: error de lint set-state-in-effect (paso 13), `.env.example` ignorado por el `.gitignore` de Next (paso 15), commit `f989395` con mensaje equivocado (contiene el tema 4.6).
+
+**Pendiente:** demostración de cinco minutos y `revisarEntrega` (paso 29).

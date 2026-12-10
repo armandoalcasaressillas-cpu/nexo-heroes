@@ -13,5 +13,6 @@
       "@dominio/*": ["./packages/dominio/*"]
     }
   },
-  "include": ["labs/vite/src", "packages/dominio", "tests"]
+  "include": ["labs/vite/src", "packages/dominio", "tests"],
+  "exclude": ["tests/e2e"]
 }

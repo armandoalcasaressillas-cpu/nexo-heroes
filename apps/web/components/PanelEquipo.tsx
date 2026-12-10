@@ -1,37 +1,71 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useEquipo } from "../context/equipo";
 import { useSesion } from "../context/sesion";
-import { crearEquipo, type Equipo, type ErrorApi, type Heroe } from "../lib/servicios";
-import { Pendiente } from "./Pendiente";
+import { crearEquipo, type Equipo, type ErrorApi } from "../lib/servicios";
+import { interpretarEquipo } from "../lib/respuestaEquipo";
+import type { DatosEquipo } from "../lib/formulario";
+import { esquemaParaMision } from "../lib/esquemaMision";
+import type { Heroe, Mision } from "../../../packages/dominio/tipos";
+import { costeTotal, potenciaTotal } from "../../../packages/dominio/resumir";
 
 type Props = {
   misionId: number;
+  mision: Mision;
   heroes: Heroe[];
 };
 
-type Envio = { estado: "inactivo" } | { estado: "enviando" } | { estado: "error"; mensaje: string } | { estado: "guardado"; equipo: Equipo };
-
-// Panel lateral de la formación: el equipo actual y el formulario para guardarlo en la API.
-export function PanelEquipo({ misionId, heroes }: Props) {
+// Panel de la formación: React Hook Form + Zod. Los integrantes son campos dinámicos
+// (aparecen y desaparecen al reclutar o retirar) y las reglas de la misión se validan
+// antes de enviar. Los errores del servidor se muestran aparte de los de cada campo.
+export function PanelEquipo({ misionId, mision, heroes }: Props) {
   const { ids, despachar } = useEquipo();
-  const { sesion } = useSesion();
-  const [envio, setEnvio] = useState<Envio>({ estado: "inactivo" });
+  const { sesion, limpiarSesion } = useSesion();
+  const [guardado, setGuardado] = useState<Equipo | null>(null);
+  const esquema = useMemo(() => esquemaParaMision(heroes, mision), [heroes, mision]);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    setError,
+    formState: { errors, isSubmitting, isSubmitted },
+  } = useForm<DatosEquipo>({
+    resolver: zodResolver(esquema),
+    defaultValues: { nombre: "", integrantes: [] },
+  });
+
+  // El Context del equipo es la fuente de los integrantes; el formulario los refleja.
+  useEffect(() => {
+    setValue("integrantes", ids, { shouldValidate: isSubmitted });
+  }, [ids, setValue, isSubmitted]);
+
   const integrantes = ids.map((id) => heroes.find((h) => h.id === id)).filter((h): h is Heroe => h !== undefined);
 
-  async function guardar(evento: FormEvent<HTMLFormElement>) {
-    evento.preventDefault();
-    const nombre = String(new FormData(evento.currentTarget).get("nombre") ?? "").trim();
-    setEnvio({ estado: "enviando" });
+  // Solo se llama con datos que pasaron Zod (success: true).
+  async function enviar(datos: DatosEquipo) {
+    setGuardado(null);
     try {
-      // Sin sesión se envía un token vacío: la API responde 401 y se muestra su mensaje.
-      const equipo = await crearEquipo(sesion?.token ?? "", { nombre, integrantes: ids });
-      setEnvio({ estado: "guardado", equipo });
+      const respuesta: unknown = await crearEquipo(sesion?.token ?? "", datos);
+      const resultado = interpretarEquipo(respuesta);
+      if (!resultado.ok) {
+        setError("root.servidor", { message: `Formato: ${resultado.error}` });
+        return;
+      }
+      setGuardado(resultado.equipo);
     } catch (e) {
       const error = e as Partial<ErrorApi>;
-      const prefijo = error.status ? `Error ${error.status}: ` : "Sin conexión: ";
-      setEnvio({ estado: "error", mensaje: prefijo + (error.message ?? "No se pudo guardar") });
+      if (error.status === 401) limpiarSesion();
+      const texto =
+        error.status === 401
+          ? "Inicia sesión para guardar el equipo."
+          : error.status
+            ? `Error ${error.status}: ${error.message}`
+            : "Sin conexión con la API.";
+      setError("root.servidor", { message: texto });
     }
   }
 
@@ -40,40 +74,53 @@ export function PanelEquipo({ misionId, heroes }: Props) {
       <p className="kicker">
         Misión {misionId} · {ids.length} de 4 héroes
       </p>
-      {integrantes.length === 0 ? (
-        <p>Recluta héroes en la lista.</p>
-      ) : (
-        <ul>
+      <p>
+        Presupuesto {costeTotal(integrantes)} / {mision.presupuesto} · Potencia {potenciaTotal(integrantes)} /{" "}
+        {mision.objetivo} · Roles: {mision.rolesRequeridos.join(" + ")}
+      </p>
+
+      <form onSubmit={handleSubmit(enviar)} noValidate>
+        <label>
+          Nombre del equipo
+          <input {...register("nombre")} aria-invalid={errors.nombre ? true : undefined} aria-describedby="error-nombre" />
+        </label>
+        {errors.nombre && (
+          <p id="error-nombre" className="error-campo">
+            {errors.nombre.message}
+          </p>
+        )}
+
+        <fieldset aria-describedby="error-integrantes">
+          <legend>Integrantes</legend>
+          {integrantes.length === 0 && <p>Recluta héroes en la lista.</p>}
           {integrantes.map((h) => (
-            <li key={h.id}>
-              {h.nombre} · {h.coste} cr.{" "}
+            <div key={h.id} className="integrante">
+              <span>
+                {h.nombre} · {h.rol} · {h.coste} cr.
+              </span>
               <button type="button" onClick={() => despachar({ tipo: "retirar", id: h.id })}>
                 Retirar
               </button>
-            </li>
+            </div>
           ))}
-        </ul>
-      )}
-      <form onSubmit={guardar}>
-        <label>
-          Nombre del equipo
-          <input name="nombre" required minLength={3} maxLength={60} />
-        </label>
-        <button type="submit" disabled={envio.estado === "enviando"}>
-          {envio.estado === "enviando" ? "Guardando…" : "Guardar equipo"}
+        </fieldset>
+        {errors.integrantes && (
+          <p id="error-integrantes" className="error-campo">
+            {errors.integrantes.message ?? errors.integrantes.root?.message}
+          </p>
+        )}
+
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Guardando…" : "Guardar equipo"}
         </button>
       </form>
-      {envio.estado === "guardado" && (
+
+      {guardado && (
         <p role="status">
-          Equipo guardado: {envio.equipo.nombre} (id {envio.equipo.id}) · coste {envio.equipo.coste} · potencia{" "}
-          {envio.equipo.potencia}
+          Equipo guardado: {guardado.nombre} (id {guardado.id}) · coste {guardado.coste} · potencia {guardado.potencia}
         </p>
       )}
-      {envio.estado === "error" && <p role="alert">{envio.mensaje}</p>}
-      <Pendiente pasos={[5, 20, 21, 22]} titulo="Requisitos, validación y asignación">
-        Compara coste, potencia y roles con la misión (paso 5), valida con el formulario del paso 20, interpreta la
-        respuesta (paso 21) y asigna con GraphQL (paso 22).
-      </Pendiente>
+      {errors.root?.servidor && <p role="alert">{errors.root.servidor.message}</p>}
     </aside>
   );
 }

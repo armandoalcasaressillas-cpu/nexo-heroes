@@ -5,7 +5,7 @@ import { PanelEquipo } from "../../../components/PanelEquipo";
 import { Pendiente } from "../../../components/Pendiente";
 import { API_NEXO } from "../../../lib/config";
 import { cargarCatalogoServidor } from "../../../lib/catalogoServidor";
-import { validarCatalogo } from "../../../../../packages/dominio/estado";
+import { validarCatalogo, validarMisiones } from "../../../../../packages/dominio/estado";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -18,12 +18,15 @@ export default async function Formacion({ params }: Props) {
   const misionId = Number(id);
   if (!Number.isInteger(misionId) || misionId <= 0) notFound();
   // El panel necesita los datos de todos los héroes para mostrar los reclutados de cualquier página.
-  const heroes = validarCatalogo(await cargarCatalogoServidor(API_NEXO));
+  const catalogo = await cargarCatalogoServidor(API_NEXO);
+  const heroes = validarCatalogo(catalogo);
+  const mision = validarMisiones(catalogo).find((m) => m.id === misionId);
+  if (!mision) notFound();
   return (
     <main className="pagina tema-formacion">
       <Link href="/">← Volver a la campaña</Link>
       <p className="kicker">Cuartel de operaciones</p>
-      <h1>Formación · misión {id}</h1>
+      <h1>{mision.nombre}</h1>
       <Pendiente pasos={[22, 12]} titulo="Briefing de la misión">
         Consulta la misión con consultarMision(misionId) por GraphQL (paso 22) y muestra nombre, lugar, presupuesto,
         objetivo y roles en un diálogo accesible.
@@ -32,7 +35,7 @@ export default async function Formacion({ params }: Props) {
         <section aria-label="Héroes disponibles">
           <HeroesPaginados />
         </section>
-        <PanelEquipo misionId={misionId} heroes={heroes} />
+        <PanelEquipo misionId={misionId} mision={mision} heroes={heroes} />
       </div>
     </main>
   );

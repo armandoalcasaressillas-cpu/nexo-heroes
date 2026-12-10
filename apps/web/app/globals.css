@@ -63,3 +63,5 @@ a {
 .formulario-acceso { display: grid; gap: 10px; max-width: 420px; }
 .formulario-acceso label { display: grid; gap: 4px; }
 .formulario-acceso input, .formulario-acceso select { padding: 8px 10px; font: inherit; }
+.error-campo { color: #b42318; margin: 2px 0 8px; font-size: 0.9em; }
+.integrante { display: flex; gap: 8px; align-items: center; justify-content: space-between; }

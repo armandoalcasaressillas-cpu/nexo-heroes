@@ -13,15 +13,15 @@ de forma estática, un catálogo que debe llegar con contenido en el HTML, y zon
 
 ## Opciones consideradas
 
-| Criterio | Vite + React (SPA, como `labs/vite`) | Next.js App Router |
-| --- | --- | --- |
-| Rutas | Hay que agregar React Router y configurarlo a mano | Carpetas en `app/` = rutas; `[id]` = ruta dinámica |
-| Recargar `/heroes/3` en producción | El hosting debe redirigir todo a `index.html` | Funciona: el servidor genera esa ruta |
-| HTML inicial | `<div id="root">` vacío; todo se dibuja en el navegador (CSR) | Llega con contenido (SSR/SSG) y luego se hidrata |
-| Carga y errores | `useEffect` + estados propios en cada pantalla | `loading.tsx`, `error.tsx` y `not-found.tsx` por segmento |
-| Mezclar servidor y cliente | Todo es cliente | Componentes de servidor por defecto; `"use client"` solo donde hay interacción |
-| Despliegue | Cualquier hosting estático | Vercel o un servidor Node (SSR) |
-| Complejidad | Menor; build muy rápido | Mayor: hay que entender qué corre en servidor y qué en cliente |
+| Criterio                           | Vite + React (SPA, como `labs/vite`)                          | Next.js App Router                                                             |
+| ---------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Rutas                              | Hay que agregar React Router y configurarlo a mano            | Carpetas en `app/` = rutas; `[id]` = ruta dinámica                             |
+| Recargar `/heroes/3` en producción | El hosting debe redirigir todo a `index.html`                 | Funciona: el servidor genera esa ruta                                          |
+| HTML inicial                       | `<div id="root">` vacío; todo se dibuja en el navegador (CSR) | Llega con contenido (SSR/SSG) y luego se hidrata                               |
+| Carga y errores                    | `useEffect` + estados propios en cada pantalla                | `loading.tsx`, `error.tsx` y `not-found.tsx` por segmento                      |
+| Mezclar servidor y cliente         | Todo es cliente                                               | Componentes de servidor por defecto; `"use client"` solo donde hay interacción |
+| Despliegue                         | Cualquier hosting estático                                    | Vercel o un servidor Node (SSR)                                                |
+| Complejidad                        | Menor; build muy rápido                                       | Mayor: hay que entender qué corre en servidor y qué en cliente                 |
 
 ## Decisión
 
