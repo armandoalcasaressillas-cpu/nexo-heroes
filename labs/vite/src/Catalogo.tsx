@@ -1,22 +1,20 @@
 import { useState } from "react";
 import type { Heroe, Rol } from "../../../packages/dominio/tipos";
+import { MAXIMO_INTEGRANTES } from "../../../packages/dominio/equipoReducer";
+import { useEquipo } from "./EquipoContext";
 import { filtrarPorNombre, filtrarPorRol } from "../../../packages/dominio/filtrar";
 import { cumpleRequisitos, resumirEquipo } from "../../../packages/dominio/resumir";
 import { textoEtiqueta } from "../../../packages/dominio/etiqueta";
-import { MAXIMO_EQUIPO, reclutar, retirar, sumarCreditos } from "../../../packages/dominio/reclutar";
+import { sumarCreditos } from "../../../packages/dominio/reclutar";
 import { estaListo } from "../../../packages/dominio/estado";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 import { useCatalogo } from "./useCatalogo";
 
 const API = import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1";
 
-type CatalogoProps = {
-  equipo: Heroe[];
-  setEquipo: (cambio: (actual: Heroe[]) => Heroe[]) => void;
-};
-
-export function Catalogo({ equipo, setEquipo }: CatalogoProps) {
-  const { catalogo, misiones, reintentar, cancelar } = useCatalogo(API);
+export function Catalogo() {
+  const { catalogo, misiones, reintentar, cancelar } = useCatalogo(API); // estado remoto
+  const { ids, dispatch } = useEquipo();                                // estado local compartido
   const [misionId, setMisionId] = useState<number | null>(null);
   const [busqueda, setBusqueda] = useState("");
   const [rol, setRol] = useState<Rol | "Todos">("Todos");
@@ -39,6 +37,10 @@ export function Catalogo({ equipo, setEquipo }: CatalogoProps) {
   }
   if (!estaListo(catalogo)) return null;
 
+  // Los héroes del equipo se DERIVAN de los IDs + el catálogo; no se guardan dos veces.
+  const equipo = ids
+    .map(id => catalogo.datos.find(h => h.id === id))
+    .filter((h): h is Heroe => h !== undefined);
   const visibles = filtrarPorRol(filtrarPorNombre(catalogo.datos, busqueda), rol);
   const resumen = resumirEquipo(visibles);
   const mision = misiones.find(m => m.id === misionId);
@@ -80,13 +82,13 @@ export function Catalogo({ equipo, setEquipo }: CatalogoProps) {
       )}
     </section>
     <section className="equipo" aria-label="Tu equipo">
-      <h3>Tu equipo · {equipo.length}/{MAXIMO_EQUIPO}</h3>
+      <h3>Tu equipo · {equipo.length}/{MAXIMO_INTEGRANTES}</h3>
       <p role="status" aria-live="polite">
         {equipo.length
           ? <>{equipo.map(h => h.nombre).join(", ")} · <strong>{sumarCreditos(...equipo.map(h => h.coste))}</strong> créditos</>
           : "Aún no has reclutado a ningún héroe."}
       </p>
-      {equipo.length > 0 && <button type="button" onClick={() => setEquipo(() => [])}>Vaciar</button>}
+      {equipo.length > 0 && <button type="button" onClick={() => dispatch({ tipo: "vaciar" })}>Vaciar</button>}
     </section>
     <div className="catalogo">
       {visibles.length === 0 && <p>Ningún héroe coincide con «{busqueda}».</p>}
@@ -94,10 +96,10 @@ export function Catalogo({ equipo, setEquipo }: CatalogoProps) {
         <TarjetaHeroe
           key={heroe.id}
           heroe={heroe}
-          seleccionado={equipo.some(h => h.id === heroe.id)}
-          deshabilitado={equipo.length >= MAXIMO_EQUIPO}
-          onReclutar={h => setEquipo(actual => reclutar(actual, h))}
-          onRetirar={id => setEquipo(actual => retirar(actual, id))}
+          seleccionado={ids.includes(heroe.id)}
+          deshabilitado={ids.length >= MAXIMO_INTEGRANTES}
+          onReclutar={h => dispatch({ tipo: "añadir", id: h.id })}
+          onRetirar={id => dispatch({ tipo: "retirar", id })}
         />
       ))}
     </div>

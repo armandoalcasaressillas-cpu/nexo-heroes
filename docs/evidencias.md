@@ -176,14 +176,29 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** por qué el equipo vive en App y no en Catalogo, o por qué no usé useMemo.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/1de6b07ae6b1c97f2f75ba5c014420466baaf42e
 
 ## Módulo 5 · Gestión de estado global
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** gestionar el equipo con Context + reducer y separar estado remoto, local y URL; mantener consistencia al guardar, eliminar o recargar.
+
+**Dónde:**
+- `packages/dominio/equipoReducer.ts` → `equipoReducer` (añadir, retirar, vaciar sin mutar).
+- `labs/vite/src/EquipoContext.tsx` → `EquipoProvider` (`useReducer`) y `useEquipo()`.
+- `labs/vite/src/Catalogo.tsx` → `dispatch(...)` en las tarjetas; `equipo` derivado de `ids` + catálogo.
+- Remoto: `useCatalogo`; local: Context; URL: paso 11.
+
+**Cómo se comprueba:**
+
+![Equipo con reducer](capturas/5-6-equipo.png)
+
+![Equipo conservado al desmontar](capturas/5-6-conservado.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** guardo solo IDs y derivo los héroes del catálogo para no duplicar datos; así, si el catálogo se recarga, el equipo muestra los datos nuevos.
+
+**Commit:** 
 
 ## Módulo 5 · Formatos de intercambio
 
