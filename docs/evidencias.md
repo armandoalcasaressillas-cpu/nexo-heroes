@@ -48,14 +48,27 @@ Pendiente: importar Heroe desde packages/dominio en apps/web (paso 15) para demo
 
 **Decisión propia:** por qué el esquema usa `satisfies` para no duplicar el tipo sin control.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/f28fb5c38e1271ea5c690429bf923dbf7376634d
 
 ## Módulo 3 · Funciones flecha y anónimas
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** callbacks de filtros y eventos; explicar una decisión sobre this o cierre léxico con un ejemplo del proyecto.
+
+**Dónde:**
+- `packages/dominio/filtrar.ts` → `filtrarPorNombre`, `filtrarPorRol`, `crearFiltroNombre` (cierre léxico).
+- `labs/vite/src/App.tsx` → `onChange={e => setBusqueda(e.target.value)}` y `onClick={() => setRol(opcion)}`.
+
+**Cómo se comprueba:**
+
+![Búsqueda BRUMA](capturas/3-2-busqueda.png)
+
+![Filtro por rol](capturas/3-2-rol.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** (crearFiltroNombre normaliza el texto una sola vez y la flecha que devuelve lo recuerda por cierre léxico, en vez de normalizarlo de nuevo para cada héroe; y en los botones la flecha captura `opcion`, por eso cada uno filtra su propio rol sin usar this ni bind).
+
+**Commit:** 
 
 ## Módulo 3 · Recorrer arrays y objetos
 
