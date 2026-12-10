@@ -198,14 +198,29 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** guardo solo IDs y derivo los héroes del catálogo para no duplicar datos; así, si el catálogo se recarga, el equipo muestra los datos nuevos.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/fce75f39fe51c429a95a0b8b300d2c11e39d37b7
 
 ## Módulo 5 · Formatos de intercambio
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** JSON para recursos, URLSearchParams para filtros compartibles y FormData para un formulario; documentar cómo validar cada formato y sus límites.
+
+**Dónde:**
+- JSON: `packages/dominio/cargar.ts` (`cargarJSON`) y `estado.ts` (`catalogoSchema`, `validarMisiones`).
+- URLSearchParams: `packages/dominio/filtros.ts` → `serializarFiltros`, `leerFiltros`; `labs/vite/src/Catalogo.tsx` → `useEffect` con `history.replaceState`.
+- FormData: `labs/vite/src/Catalogo.tsx` → `guardarNombre`.
+- Documentación: `docs/formatos.md`.
+
+**Cómo se comprueba:**
+
+![Filtros en la URL](capturas/5-5-url.png)
+
+![FormData con validación](capturas/5-5-formdata.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** se usa replaceState y no pushState para no llenar el historial con una entrada por cada letra; o por qué leerFiltros descarta roles desconocidos.
+
+**Commit:** 
 
 ## Módulo 4 · Componentes UI modernos
 

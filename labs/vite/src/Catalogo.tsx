@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import type { Heroe, Rol } from "../../../packages/dominio/tipos";
 import { MAXIMO_INTEGRANTES } from "../../../packages/dominio/equipoReducer";
 import { useEquipo } from "./EquipoContext";
+import { leerFiltros, serializarFiltros } from "../../../packages/dominio/filtros";
 import { filtrarPorNombre, filtrarPorRol } from "../../../packages/dominio/filtrar";
 import { cumpleRequisitos, resumirEquipo } from "../../../packages/dominio/resumir";
 import { textoEtiqueta } from "../../../packages/dominio/etiqueta";
@@ -16,8 +17,36 @@ export function Catalogo() {
   const { catalogo, misiones, reintentar, cancelar } = useCatalogo(API); // estado remoto
   const { ids, dispatch } = useEquipo();                                // estado local compartido
   const [misionId, setMisionId] = useState<number | null>(null);
-  const [busqueda, setBusqueda] = useState("");
-  const [rol, setRol] = useState<Rol | "Todos">("Todos");
+  // Estado de URL: los filtros se leen de ?nombre=…&rol=… al abrir y se escriben al cambiar,
+  // así el enlace se puede compartir y sobrevive a una recarga.
+  const inicial = leerFiltros(location.search);
+  const [busqueda, setBusqueda] = useState(inicial.nombre);
+  const [rol, setRol] = useState<Rol | "Todos">(inicial.rol || "Todos");
+  const [nombreEquipo, setNombreEquipo] = useState("");
+  const [errorNombre, setErrorNombre] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search); // conserva otros parámetros (p. ej. fixture)
+    new URLSearchParams(serializarFiltros(busqueda, rol === "Todos" ? "" : rol)).forEach((valor, clave) => {
+      if (valor) params.set(clave, valor);
+      else params.delete(clave);
+    });
+    const query = params.toString();
+    history.replaceState(null, "", query ? `?${query}` : location.pathname);
+  }, [busqueda, rol]);
+
+  // FormData: lee el formulario tal como lo envía el navegador (todo llega como texto).
+  function guardarNombre(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    const datos = new FormData(evento.currentTarget);
+    const nombre = String(datos.get("nombre") ?? "").trim();
+    if (nombre.length < 3 || nombre.length > 60) {
+      setErrorNombre("El nombre debe tener entre 3 y 60 caracteres.");
+      return;
+    }
+    setErrorNombre("");
+    setNombreEquipo(nombre);
+  }
 
   if (catalogo.estado === "cargando") {
     return (
@@ -82,7 +111,15 @@ export function Catalogo() {
       )}
     </section>
     <section className="equipo" aria-label="Tu equipo">
-      <h3>Tu equipo · {equipo.length}/{MAXIMO_INTEGRANTES}</h3>
+      <h3>{nombreEquipo || "Tu equipo"} · {equipo.length}/{MAXIMO_INTEGRANTES}</h3>
+      <form className="nombre-equipo" onSubmit={guardarNombre} noValidate>
+        <label>
+          Nombre del equipo
+          <input name="nombre" defaultValue={nombreEquipo} aria-invalid={errorNombre ? true : undefined} aria-describedby="error-nombre" />
+        </label>
+        <button type="submit">Guardar nombre</button>
+        {errorNombre && <p id="error-nombre" role="alert">{errorNombre}</p>}
+      </form>
       <p role="status" aria-live="polite">
         {equipo.length
           ? <>{equipo.map(h => h.nombre).join(", ")} · <strong>{sumarCreditos(...equipo.map(h => h.coste))}</strong> créditos</>
