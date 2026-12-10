@@ -509,11 +509,21 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 ## Módulo 6 · Performance web
 
-**Estado:** parcial (nivel 1–2).
+**Requisito:** medir LCP, INP y CLS si hay datos de campo o, si solo hay laboratorio, identificar sus métricas y limitaciones; comparación reproducible antes/después, lazy loading, imágenes optimizadas y análisis del bundle.
 
-**Dónde:** datos medidos sin Lighthouse todavía: el bundle del laboratorio pasó de 142 kB a 229 kB (47 → 72 kB gzip) al agregar Zod (paso 3); el fixture inválido se carga con import dinámico como chunk aparte (captura `3-6-import-dinamico.png`); el catálogo de Next se carga en el servidor (HTML con contenido).
+**Estado:** parcial. Caché, deduplicación y mediciones de red hechas; falta la tabla de Lighthouse y optimizar los retratos.
 
-**Pendiente:** paso 25 (`cacheCatalogo.ts`) y Lighthouse antes/después.
+**Dónde:**
+
+- `apps/web/lib/cacheCatalogo.ts` → `crearCacheCatalogo(cargar)`: deduplica peticiones pendientes, invalida, no guarda fallos y evita que una respuesta vieja pise la nueva.
+- `apps/web/components/HeroesPaginados.tsx` → una caché por página y botón «Actualizar».
+- `docs/performance.md` → métricas de laboratorio y sus límites, peticiones antes/después (4 → 2), bundle (142 → 229 kB por Zod), chunk del import dinámico y WASM.
+
+**Cómo se comprueba:** recorrido 1 → 2 → 1 → 2 en `/formacion/1`: solo 2 peticiones a `/heroes?pagina` (antes 4). Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** La caché guarda la promesa y no solo el resultado, para que dos componentes que piden la misma página al mismo tiempo compartan una única petición; un error no se guarda, así el siguiente intento vuelve a pedir, y al invalidar cambio de versión para que una respuesta lenta anterior no reemplace a la nueva. Solo la uso con el catálogo público: los equipos de cada cuenta nunca pasan por esta caché, porque es memoria compartida del navegador.
+
+**Commit:** (enlace al commit de este paso)
 
 ## Módulo 6 · Desarrollo asistido por IA
 

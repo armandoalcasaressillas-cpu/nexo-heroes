@@ -2,12 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { obtenerHeroes, type Heroe, type Pagina } from "../lib/servicios";
+import { crearCacheCatalogo } from "../lib/cacheCatalogo";
+
+// Una caché por página del catálogo público, compartida por todo el navegador.
+// Volver a una página ya vista no repite la petición (ver Network).
+const cachesPorPagina = new Map<number, ReturnType<typeof crearCacheCatalogo<Pagina<Heroe>>>>();
+function paginaEnCache(numero: number) {
+  let cache = cachesPorPagina.get(numero);
+  if (!cache) {
+    cache = crearCacheCatalogo(() => obtenerHeroes(numero));
+    cachesPorPagina.set(numero, cache);
+  }
+  return cache;
+}
 import { TarjetaHeroe } from "./TarjetaHeroe";
 
 type Estado =
-  | { estado: "cargando" }
-  | { estado: "error"; mensaje: string }
-  | { estado: "listo"; pagina: Pagina<Heroe> };
+  { estado: "cargando" } | { estado: "error"; mensaje: string } | { estado: "listo"; pagina: Pagina<Heroe> };
 
 // Lista paginada en el CLIENTE con obtenerHeroes(pagina): seis tarjetas por página,
 // botones Anterior/Siguiente según previous/next, y carga, error y reintento.
@@ -18,9 +29,12 @@ export function HeroesPaginados() {
 
   useEffect(() => {
     let vigente = true; // evita que una respuesta vieja pise a la nueva
-    obtenerHeroes(numero)
-      .then((pagina) => vigente && setDatos({ estado: "listo", pagina }))
-      .catch((e: unknown) => vigente && setDatos({ estado: "error", mensaje: e instanceof Error ? e.message : String(e) }));
+    paginaEnCache(numero)
+      .obtener()
+      .then(pagina => vigente && setDatos({ estado: "listo", pagina }))
+      .catch(
+        (e: unknown) => vigente && setDatos({ estado: "error", mensaje: e instanceof Error ? e.message : String(e) }),
+      );
     return () => {
       vigente = false;
     };
@@ -40,7 +54,7 @@ export function HeroesPaginados() {
           type="button"
           onClick={() => {
             setDatos({ estado: "cargando" });
-            setIntento((n) => n + 1);
+            setIntento(n => n + 1);
           }}
         >
           Reintentar
@@ -53,11 +67,21 @@ export function HeroesPaginados() {
   return (
     <>
       <div className="lista-tarjetas">
-        {pagina.results.map((heroe) => (
+        {pagina.results.map(heroe => (
           <TarjetaHeroe key={heroe.id} heroe={heroe} />
         ))}
       </div>
       <nav className="paginacion" aria-label="Páginas de héroes">
+        <button
+          type="button"
+          onClick={() => {
+            cachesPorPagina.forEach(cache => cache.invalidar());
+            setDatos({ estado: "cargando" });
+            setIntento(n => n + 1);
+          }}
+        >
+          Actualizar
+        </button>
         <button type="button" disabled={!pagina.previous} onClick={() => ir(numero - 1)}>
           ← Anterior
         </button>
