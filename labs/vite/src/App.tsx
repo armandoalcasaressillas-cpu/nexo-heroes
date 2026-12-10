@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Heroe, Rol } from "../../../packages/dominio/tipos";
 import { filtrarPorNombre, filtrarPorRol } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
+import { MAXIMO_EQUIPO, reclutar, retirar, sumarCreditos } from "../../../packages/dominio/reclutar";
 import  {type EstadoCarga, cargando, fallo, listo, estaListo, validarCatalogo } from "../../../packages/dominio/estado";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 
@@ -22,7 +23,7 @@ async function obtenerCatalogo(signal: AbortSignal): Promise<unknown> {
 export function App() {
   const [catalogo, setCatalogo] = useState<EstadoCarga<Heroe[]>>(cargando());
   const [intento, setIntento] = useState(0);
-  const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
+  const [equipo, setEquipo] = useState<Heroe[]>([]);
   const [busqueda, setBusqueda] = useState("");
   const [rol, setRol] = useState<Rol | "Todos">("Todos");
 
@@ -71,17 +72,25 @@ export function App() {
           ))}
         </div>
       </div>
-      <p role="status" aria-live="polite">
-        {seleccionado ? <>Héroe seleccionado: <strong>{seleccionado.nombre}</strong></> : "Aún no has reclutado a ningún héroe."}
-      </p>
+      <section className="equipo" aria-label="Tu equipo">
+        <h3>Tu equipo · {equipo.length}/{MAXIMO_EQUIPO}</h3>
+        <p role="status" aria-live="polite">
+          {equipo.length
+            ? <>{equipo.map(h => h.nombre).join(", ")} · <strong>{sumarCreditos(...equipo.map(h => h.coste))}</strong> créditos</>
+            : "Aún no has reclutado a ningún héroe."}
+        </p>
+        {equipo.length > 0 && <button type="button" onClick={() => setEquipo([])}>Vaciar</button>}
+      </section>
       <div className="catalogo">
         {visibles.length === 0 && <p>Ningún héroe coincide con «{busqueda}».</p>}
         {visibles.map(heroe => (
           <TarjetaHeroe
             key={heroe.id}
             heroe={heroe}
-            seleccionado={seleccionado?.id === heroe.id}
-            onReclutar={setSeleccionado}
+            seleccionado={equipo.some(h => h.id === heroe.id)}
+            deshabilitado={equipo.length >= MAXIMO_EQUIPO}
+            onReclutar={h => setEquipo(actual => reclutar(actual, h))}
+            onRetirar={id => setEquipo(actual => retirar(actual, id))}
           />
         ))}
       </div>

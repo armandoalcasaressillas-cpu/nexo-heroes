@@ -4,7 +4,9 @@ import { ESTADISTICAS } from "../../../packages/dominio/resumir";
 type TarjetaHeroeProps = {
   heroe: Heroe;
   seleccionado?: boolean;
+  deshabilitado?: boolean;
   onReclutar: (heroe: Heroe) => void;
+  onRetirar?: (id: number) => void;
 };
 
 // Calcula la posición del personaje dentro del atlas (cuadrícula 6 × 3, coordenadas desde 0).
@@ -18,7 +20,7 @@ function estiloRetrato(arte: NonNullable<Heroe["arte"]>) {
   };
 }
 
-export function TarjetaHeroe({ heroe, seleccionado = false, onReclutar }: TarjetaHeroeProps) {
+export function TarjetaHeroe({ heroe, seleccionado = false, deshabilitado = false, onReclutar, onRetirar }: TarjetaHeroeProps) {
   const { nombre, rol, coste, arte } = heroe;
 
   return (
@@ -36,9 +38,13 @@ export function TarjetaHeroe({ heroe, seleccionado = false, onReclutar }: Tarjet
             </div>
           ))}
         </dl>
-        <button type="button" aria-pressed={seleccionado} onClick={() => onReclutar(heroe)}>
-          {seleccionado ? "Reclutado" : "Reclutar"}
-        </button>
+        {seleccionado && onRetirar ? (
+          <button type="button" onClick={() => onRetirar(heroe.id)}>Retirar</button>
+        ) : (
+          <button type="button" disabled={deshabilitado} onClick={() => onReclutar(heroe)}>
+            {deshabilitado ? "Equipo completo" : "Reclutar"}
+          </button>
+        )}
       </div>
     </article>
   );

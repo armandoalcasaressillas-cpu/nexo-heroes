@@ -92,10 +92,26 @@ Editor del taller: los 3 casos en verde.
 **Commit:** 
 ## Módulo 3 · Spread y rest
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** actualizar equipos sin mutar el estado y crear una función de agregación con rest, con una prueba que detecte una mutación accidental.
+
+**Dónde:**
+- `packages/dominio/reclutar.ts` → `reclutar` (spread), `retirar` (filter), `sumarCreditos(...costes)` (rest).
+- `labs/vite/src/App.tsx` → `setEquipo(actual => reclutar(actual, h))` y `sumarCreditos(...equipo.map(h => h.coste))`.
+- `tests/reclutar.test.ts` → caso «no muta el equipo original» con `Object.freeze`.
+
+**Cómo se comprueba:**
+
+![Equipo de 4](capturas/3-4-equipo.png)
+
+![Prueba detecta push](capturas/3-4-test-rojo.png)
+
+![Pruebas en verde](capturas/3-4-test-verde.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** por qué reclutar devuelve el mismo array cuando no hay cambio en vez de lanzar un error, o por qué usé la forma `setEquipo(actual => …)` en vez de `setEquipo(reclutar(equipo, h))`.
+
+**Commit:** 
 
 ## Módulo 3 · JavaScript moderno
 
