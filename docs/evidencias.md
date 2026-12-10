@@ -24,16 +24,31 @@ Prueba o captura:
 
 Commit: https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/2a5aa370dabb6276fe1e6dedae8b531deb417230
 
-Qué aprendí: TarjetaHeroe recibe datos por props y avisa al padre con un callback; el estado queda en App. Con HMR, Vite reemplaza solo el módulo editado y conserva el estado. Diferencia de build: `vite build` genera un sitio estático (dist/index.html con <div id="root"> vacío + un bundle JS) y todo se renderiza en el navegador (CSR). `next build` genera .next/ con páginas prerenderizadas (SSG), rutas renderizadas en el servidor (SSR) y JS dividido por ruta; el HTML ya llega con contenido y luego se hidrata. Vite se sirve desde cualquier hosting estático; Next necesita un servidor Node para SSR.
+Qué aprendí: TarjetaHeroe recibe datos por props y avisa al padre con un callback; el estado queda en App. Con HMR, Vite reemplaza solo el módulo editado y conserva el estado. Diferencia de build: `vite build` genera un sitio estático (dist/index.html con `<div id="root"> `vacío + un bundle JS) y todo se renderiza en el navegador (CSR). `next build` genera .next/ con páginas prerenderizadas (SSG), rutas renderizadas en el servidor (SSR) y JS dividido por ruta; el HTML ya llega con contenido y luego se hidrata. Vite se sirve desde cualquier hosting estático; Next necesita un servidor Node para SSR.
 
 Pendiente: importar Heroe desde packages/dominio en apps/web (paso 15) para demostrar el tipo compartido.
 
 ## Módulo 3 · TypeScript profundizado
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** strict, estados de carga con unión discriminada, un genérico, un type guard y validación en ejecución sin usar any.
+
+**Dónde:**
+- `packages/dominio/estado.ts` → `EstadoCarga<T>`, `estaListo()`, `heroeSchema`, `validarCatalogo()`.
+- `labs/vite/src/App.tsx` → `useState<EstadoCarga<Heroe[]>>` y `obtenerCatalogo()`.
+- `labs/vite/src/fixtures/catalogo-invalido.json` → coste de Bruma como texto.
+- `tsconfig.json` → `"strict": true`.
+
+**Cómo se comprueba:**
+
+![Catálogo válido](capturas/3-7-valido.png)
+
+![Fixture rechazado](capturas/3-7-invalido.png)
+
+![TypeScript exige comprobar el estado](capturas/3-7-typecheck.png)
+
+**Decisión propia:** por qué el esquema usa `satisfies` para no duplicar el tipo sin control.
+
+**Commit:** 
 
 ## Módulo 3 · Funciones flecha y anónimas
 
