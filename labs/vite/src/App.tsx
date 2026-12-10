@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Catalogo } from "./Catalogo";
 import { EquipoProvider } from "./EquipoContext";
+import { DemoEstados } from "./DemoEstados";
 
 export function App() {
   const [mostrarCatalogo, setMostrarCatalogo] = useState(true);
@@ -17,6 +18,7 @@ export function App() {
       <button type="button" aria-pressed={!mostrarCatalogo} onClick={() => setMostrarCatalogo(v => !v)}>
         {mostrarCatalogo ? "Ocultar catálogo" : "Mostrar catálogo"}
       </button>
+      <DemoEstados />
       {mostrarCatalogo && <Catalogo />}
     </main>
   </EquipoProvider>;

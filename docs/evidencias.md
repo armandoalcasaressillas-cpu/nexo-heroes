@@ -220,15 +220,29 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** se usa replaceState y no pushState para no llenar el historial con una entrada por cada letra; o por qué leerFiltros descarta roles desconocidos.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/6129f5044bf6923657259aa06d4e08c4fa629893
 
 ## Módulo 4 · Componentes UI modernos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** tokens y componentes reutilizables (tarjeta, filtros, formulario, aviso y diálogo); teclado, foco, contraste, estados vacíos y diseño a 360, 768 y 1440 px.
 
+**Dónde:**
+- `labs/vite/src/EstadoCatalogo.tsx` → `EstadoCatalogo` (status, alert, «Sin héroes», botones por héroe).
+- `labs/vite/src/DemoEstados.tsx` → cambia las props para ver los cuatro estados.
+- Tarjeta: `TarjetaHeroe.tsx`; filtros: `Catalogo.tsx`; formulario: «Nombre del equipo».
+- Pendiente: tokens (pasos 30–36), diálogo (paso 22), contraste (paso 34), capturas a 360/768/1440.
+
+**Cómo se comprueba:**
+
+![Cuatro estados](capturas/4-6-lista.png)
+
+![Selección con teclado](capturas/4-6-teclado.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** EstadoCatalogo no carga datos, solo los dibuja; por eso puedo probar los cuatro estados sin depender de la API
+
+**Commit:** 
 ## Módulo 3 · Tooling y flujo de desarrollo
 
 Archivo y símbolo:
