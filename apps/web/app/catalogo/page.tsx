@@ -1,35 +1,21 @@
-import { EnlaceHeroe } from "../../components/EnlaceHeroe";
-import { FiltrosCatalogo } from "../../components/FiltrosCatalogo";
+import { CatalogoCliente } from "../../components/CatalogoCliente";
 import { Pendiente } from "../../components/Pendiente";
 import { API_NEXO } from "../../lib/config";
+import { cargarCatalogoServidor } from "../../lib/catalogoServidor";
 import { validarCatalogo } from "../../../../packages/dominio/estado";
 
-// Catálogo completo. Componente de servidor: los datos se piden aquí, en el servidor,
-// y el HTML llega ya con los 18 nombres. Carga mínima del paso 15; el paso 16 la
-// reemplaza por cargarCatalogoServidor(API_NEXO).
-async function cargarHeroes() {
-  const respuesta = await fetch(`${API_NEXO}/catalogo`, { cache: "no-store" });
-  if (!respuesta.ok) throw new Error(`No pudimos cargar el catálogo (${respuesta.status})`);
-  return validarCatalogo(await respuesta.json());
-}
-
+// SSR + composición con RSC: esta página es un componente de SERVIDOR. Pide el catálogo
+// en cada visita (no-store), lo valida y pasa los héroes como props a un componente
+// CLIENTE que filtra. Ni fetch ni Zod viajan al navegador: solo el JS de CatalogoCliente.
 export default async function Catalogo() {
-  const heroes = await cargarHeroes();
+  const heroes = validarCatalogo(await cargarCatalogoServidor(API_NEXO));
   return (
     <main className="pagina">
       <p className="kicker">Arsenal de héroes</p>
       <h1>Catálogo</h1>
-      <FiltrosCatalogo />
-      <ul className="lista-heroes">
-        {heroes.map((heroe) => (
-          <li key={heroe.id}>
-            <EnlaceHeroe heroe={heroe} /> · {heroe.rol} · {heroe.coste} créditos
-          </li>
-        ))}
-      </ul>
-      <Pendiente pasos={[16, 17, 25]} titulo="Tarjetas de héroe">
-        Reemplaza la lista por {"heroes.map((heroe) => <TarjetaHeroe key={heroe.id} heroe={heroe} />)"} y
-        usa cargarCatalogoServidor (paso 16) y la caché del paso 25.
+      <CatalogoCliente heroes={heroes} />
+      <Pendiente pasos={[17, 25, 36]} titulo="Tarjetas de héroe">
+        Reemplaza la lista por tarjetas con retrato y botón Reclutar; usa la caché del paso 25.
       </Pendiente>
     </main>
   );

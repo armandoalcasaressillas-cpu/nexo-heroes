@@ -319,14 +319,28 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** resumiendo el ADR: por qué Next.js y no Vite para la app final.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/44f5698238f1668b736e2329647cb746d5976016
 
 ## Módulo 4 · Arquitecturas de rendering
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** página SSG de información, catálogo SSR, composición con RSC y planificador CSR; documentar qué llega al HTML y qué JavaScript se hidrata.
+
+**Dónde:**
+- SSG: `apps/web/app/reto/page.tsx`.
+- SSR: `apps/web/lib/catalogoServidor.ts` → `cargarCatalogoServidor` (`cache: "no-store"`), usado en `apps/web/app/catalogo/page.tsx`.
+- RSC: `app/catalogo/page.tsx` (servidor) pasa `heroes` a `components/CatalogoCliente.tsx` (`"use client"`).
+- CSR: `app/formacion/[id]/page.tsx` con el panel del equipo (se completa en los pasos 17–22).
+- Documentación: `docs/rendering.md`.
+
+**Cómo se comprueba:**
+
+![Rutas estáticas y dinámicas en el build](capturas/4-3-build.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** Cargo el catálogo en el servidor con `no-store` porque así el HTML llega con los 18 héroes y la petición a la API no queda expuesta en el navegador; el filtro, en cambio, depende de lo que escribe el usuario, así que lo separé en un componente cliente que recibe los héroes como props. De esta forma `fetch`, Zod y la validación se quedan en el servidor y al navegador solo viaja el JavaScript de los filtros. La página de reglas no depende de datos, por eso la dejé estática: se genera una vez en el build y no hace peticiones.
+
+**Commit:** 
 
 ## Módulo 5 · Servicios web
 
