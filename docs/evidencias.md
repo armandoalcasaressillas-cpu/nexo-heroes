@@ -155,14 +155,28 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** con Reintento no reintenta una cancelación porque si el usuario canceló, volver a pedir los datos sería ignorarlo; o por qué las páginas 2 y 3 van en paralelo y no una tras otra.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/142049bdfffe7ccb803a95334dc0775f645420a9
 
 ## Módulo 4 · Hooks desde cero
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** estado, efectos con limpieza, useReducer, Context y un hook propio; justificar cualquier memoización mediante medición.
+
+**Dónde:**
+- `labs/vite/src/useCatalogo.ts` → hook propio `useCatalogo(url)`: `useState`, `useEffect` con `return () => controller.abort()`, `reintentar`, `cancelar`.
+- `labs/vite/src/Catalogo.tsx` → usa el hook; se desmonta con el botón «Ocultar catálogo» de `App.tsx`.
+- (Paso 10) `useReducer` + Context para el equipo.
+
+**Cómo se comprueba:**
+
+![Cancelación al desmontar](capturas/4-2-desmontar.png)
+
+![Reintento sin recargar](capturas/4-2-reintento.png)
+
+![Equipo conservado](capturas/4-2-equipo-conservado.png)
+
+**Decisión propia:** por qué el equipo vive en App y no en Catalogo, o por qué no usé useMemo.
+
+**Commit:** 
 
 ## Módulo 5 · Gestión de estado global
 
