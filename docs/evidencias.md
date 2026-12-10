@@ -340,15 +340,27 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** Cargo el catálogo en el servidor con `no-store` porque así el HTML llega con los 18 héroes y la petición a la API no queda expuesta en el navegador; el filtro, en cambio, depende de lo que escribe el usuario, así que lo separé en un componente cliente que recibe los héroes como props. De esta forma `fetch`, Zod y la validación se quedan en el servidor y al navegador solo viaja el JavaScript de los filtros. La página de reglas no depende de datos, por eso la dejé estática: se genera una vez en el build y no hace peticiones.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/8c3969004f6f591e60dd3d76b9d377a98de9d77d
 
 ## Módulo 5 · Servicios web
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** obtenerHeroes(pagina), obtenerHeroe(id) y crearEquipo(token, datos) con GET /heroes?pagina, GET /heroes/{id} y POST /equipos; devolver los datos, controlar errores y conectar los métodos a tarjetas, detalle y formulario.
 
+**Dónde:**
+- `apps/web/lib/servicios.ts` → `obtenerHeroes`, `obtenerHeroe`, `crearEquipo` y `pedir` (errores con status y mensaje de la API).
+- Tarjetas: `apps/web/components/HeroesPaginados.tsx` (página, anterior/siguiente, carga, error, reintento) y `TarjetaHeroe.tsx`.
+- Detalle: `apps/web/app/heroes/[id]/page.tsx` (404 → not-found).
+- Formulario: `apps/web/components/PanelEquipo.tsx` → `guardar` llama a `crearEquipo`.
+
+**Cómo se comprueba:**
+
+![Formación con paginación y error 401 al guardar sin sesión](capturas/5-1-formacion.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** Centralicé las peticiones en una función `pedir` que, cuando la respuesta no es exitosa, lee el mensaje que envía la API y lo lanza junto con el status; así la interfaz puede distinguir un 404 (mostrar «no encontrado»), un 401 (pedir inicio de sesión) y un fallo de red (sin status, ofrecer reintentar). La lista de la formación usa `obtenerHeroes` en el cliente porque el usuario cambia de página con botones, mientras que el expediente usa `obtenerHeroe` en el servidor para que el HTML llegue con los datos y la ruta funcione al recargarla.
+
+**Commit:** 
 ## Módulo 5 · REST API
 
 Archivo y símbolo:

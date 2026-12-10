@@ -1,19 +1,65 @@
-import type { Heroe } from "../../../packages/dominio/tipos";
-import { Pendiente } from "./Pendiente";
+"use client";
+
+import type { CSSProperties } from "react";
+import type { Heroe } from "../lib/servicios";
+import { useEquipo } from "../context/equipo";
+import { MAXIMO_INTEGRANTES } from "../../../packages/dominio/equipoReducer";
+import { EnlaceHeroe } from "./EnlaceHeroe";
 
 type Props = {
   heroe: Heroe;
   seleccionada?: boolean;
 };
 
-// Tarjeta de un héroe del catálogo. Recibe los datos por props; no hace peticiones.
+const ESTADISTICAS = [
+  ["fuerza", "Fuerza"],
+  ["inteligencia", "Intelecto"],
+  ["velocidad", "Velocidad"],
+] as const;
+
+// Posición del personaje en el atlas 6 × 3 (coordenadas desde 0).
+function estiloRetrato(arte: NonNullable<Heroe["arte"]>): CSSProperties {
+  const x = arte.columnas > 1 ? (arte.columna / (arte.columnas - 1)) * 100 : 0;
+  const y = arte.filas > 1 ? (arte.fila / (arte.filas - 1)) * 100 : 0;
+  return {
+    backgroundImage: `url(${arte.retrato})`,
+    backgroundSize: `${arte.columnas * 100}% ${arte.filas * 100}%`,
+    backgroundPosition: `${x}% ${y}%`,
+  };
+}
+
+// Tarjeta de un héroe: recibe los datos por props (no hace peticiones) y usa el
+// EquipoContext para reclutar o retirar. Estilos con tokens en el paso 36.
 export function TarjetaHeroe({ heroe }: Props) {
+  const { ids, despachar } = useEquipo();
+  const enEquipo = ids.includes(heroe.id);
+  const lleno = ids.length >= MAXIMO_INTEGRANTES;
+
   return (
-    <Pendiente pasos={[2, 15, 36]} titulo={`Tarjeta de ${heroe.nombre}`}>
-      Lleva aquí tu TarjetaHeroe del laboratorio (paso 2): retrato del atlas, rol, coste,
-      estadísticas y botón Reclutar que despacha {"{ tipo: \"añadir\", id }"} al EquipoContext.
-      El nombre enlaza al expediente con EnlaceHeroe (paso 15). Los estilos van en
-      TarjetaHeroe.module.css (paso 36).
-    </Pendiente>
+    <article className={enEquipo ? "tarjeta-heroe seleccionada" : "tarjeta-heroe"}>
+      {heroe.arte && <div className="retrato" role="img" aria-label={heroe.nombre} style={estiloRetrato(heroe.arte)} />}
+      <small>{heroe.rol}</small>
+      <h3>
+        <EnlaceHeroe heroe={heroe} />
+      </h3>
+      <p>{heroe.coste} créditos</p>
+      <dl className="estadisticas">
+        {ESTADISTICAS.map(([clave, etiqueta]) => (
+          <div key={clave}>
+            <dt>{etiqueta}</dt>
+            <dd>{heroe[clave]}</dd>
+          </div>
+        ))}
+      </dl>
+      {enEquipo ? (
+        <button type="button" onClick={() => despachar({ tipo: "retirar", id: heroe.id })}>
+          Retirar
+        </button>
+      ) : (
+        <button type="button" disabled={lleno} onClick={() => despachar({ tipo: "añadir", id: heroe.id })}>
+          {lleno ? "Equipo completo" : "Reclutar"}
+        </button>
+      )}
+    </article>
   );
 }

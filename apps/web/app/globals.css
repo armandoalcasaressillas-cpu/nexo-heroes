@@ -47,3 +47,13 @@ a {
     color-scheme: dark;
   }
 }
+
+/* Provisional hasta los pasos 35–36 (tokens y módulos CSS). */
+.lista-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.tarjeta-heroe { border: 1px solid #415755; border-radius: 12px; padding: 12px; display: grid; gap: 6px; }
+.tarjeta-heroe.seleccionada { outline: 3px solid #c9ee85; }
+.tarjeta-heroe .retrato { aspect-ratio: 3 / 4; background-repeat: no-repeat; border-radius: 8px; }
+.tarjeta-heroe .estadisticas { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
+.tarjeta-heroe dd { margin: 0; font-weight: 600; }
+.paginacion { display: flex; gap: 12px; align-items: center; margin: 16px 0; }
+.panel-equipo form { display: grid; gap: 8px; margin: 12px 0; }

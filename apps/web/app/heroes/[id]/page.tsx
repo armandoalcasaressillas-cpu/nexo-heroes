@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Pendiente } from "../../../components/Pendiente";
-import { API_NEXO } from "../../../lib/config";
-import { heroeSchema } from "../../../../../packages/dominio/estado";
+import { obtenerHeroe, type ErrorApi } from "../../../lib/servicios";
 import { ESTADISTICAS } from "../../../../../packages/dominio/resumir";
 
 type Props = {
@@ -17,12 +16,12 @@ export default async function ExpedienteHeroe({ params }: Props) {
   // "abc", "0", "-3" o "1.5" no son IDs válidos: página de no encontrado, sin pedir a la API.
   if (!Number.isInteger(numero) || numero <= 0) notFound();
 
-  const respuesta = await fetch(`${API_NEXO}/heroes/${numero}`, { cache: "no-store" });
-  if (respuesta.status === 404) notFound();
-  if (!respuesta.ok) throw new Error(`No pudimos cargar el héroe (${respuesta.status})`);
-  const resultado = heroeSchema.safeParse(await respuesta.json());
-  if (!resultado.success) throw new Error("Respuesta inválida de la API");
-  const heroe = resultado.data;
+  // obtenerHeroe (paso 17): GET /heroes/{id}. Un 404 de la API muestra not-found.tsx;
+  // cualquier otro error sube a error.tsx con su botón Reintentar.
+  const heroe = await obtenerHeroe(numero).catch((e: ErrorApi) => {
+    if (e.status === 404) notFound();
+    throw e;
+  });
 
   return (
     <main className="pagina">
@@ -38,8 +37,8 @@ export default async function ExpedienteHeroe({ params }: Props) {
           </div>
         ))}
       </dl>
-      <Pendiente pasos={[17, 36]} titulo="Expediente completo">
-        Usa obtenerHeroe(Number(id)) del paso 17 y agrega el retrato del atlas con estilos de tokens (paso 36).
+      <Pendiente pasos={[36]} titulo="Retrato y estilos">
+        Agrega el retrato del atlas con estilos de tokens (paso 36).
       </Pendiente>
     </main>
   );
