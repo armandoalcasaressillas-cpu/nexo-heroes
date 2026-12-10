@@ -492,9 +492,20 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 ## Módulo 6 · WebAssembly
 
-**Estado:** ausente en esta entrega.
+**Requisito:** puntuación de equipos en WASM y en JavaScript con la misma fórmula, pruebas de paridad y fallback cuando WASM falla; medir incluyendo carga y transferencia.
 
-**Pendiente:** paso 24 (`wasm/potencia.wat`, fallback JavaScript y pruebas de paridad). La fórmula en JavaScript ya existe: `packages/dominio/resumir.ts` → `potenciaTotal`.
+**Dónde:**
+
+- `wasm/potencia.wat` → función exportada `media(f64, f64, f64) → f64` sin redondear; compilada a `labs/vite/public/potencia.wasm` (57 bytes) con `wat2wasm`.
+- `packages/dominio/potenciaWasm.ts` → `cargarMotor()` con `WebAssembly.instantiateStreaming`, fallback a `mediaJS` si falla, y `potenciaCon(media, equipo)` que redondea después de sumar.
+- `labs/vite/src/Catalogo.tsx` → muestra la potencia del equipo, el motor usado (WebAssembly o JavaScript), el tiempo de carga y el motivo del fallback.
+- `tests/potenciaWasm.test.ts` → `media(60,61,61) = 60.666…`, `media(0,0,0) = 0`, y paridad WASM = JS = `potenciaTotal` de `resumir.ts`.
+
+**Cómo se comprueba:** `npm test` (paridad) y el laboratorio en http://localhost:5173: la línea «Potencia (WebAssembly)» con su tiempo de carga; renombrando `potencia.wasm` aparece «JavaScript, fallback» y el motivo.
+
+**Decisión propia:** Uso WASM solo para la media de cada héroe y dejo el redondeo y la suma en JavaScript, con la misma fórmula que `resumir.ts`, para que las pruebas de paridad comparen exactamente lo mismo. No asumo que WASM sea más rápido: para tres sumas y una división el costo real está en descargar e instanciar el módulo, por eso la interfaz muestra el tiempo de carga; si el archivo falta o el navegador no lo admite, el fallback JavaScript da el mismo resultado y la app sigue funcionando.
+
+**Commit:** (enlace al commit de este paso)
 
 ## Módulo 6 · Performance web
 

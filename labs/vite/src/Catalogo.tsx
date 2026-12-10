@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useState } from "react";
+import { cargarMotor, potenciaCon, type Motor } from "@dominio/potenciaWasm";
 import type { Heroe, Rol } from "@dominio/tipos";
 import { MAXIMO_INTEGRANTES } from "@dominio/equipoReducer";
 import { useEquipo } from "./equipoContexto";
@@ -23,6 +24,16 @@ export function Catalogo() {
   const [busqueda, setBusqueda] = useState(inicial.nombre);
   const [rol, setRol] = useState<Rol | "Todos">(inicial.rol || "Todos");
   const [nombreEquipo, setNombreEquipo] = useState("");
+  const [motor, setMotor] = useState<Motor | null>(null);
+
+  // WASM: se carga una vez; si falla, cargarMotor devuelve el motor JavaScript.
+  useEffect(() => {
+    let vigente = true;
+    void cargarMotor().then(m => vigente && setMotor(m));
+    return () => {
+      vigente = false;
+    };
+  }, []);
   const [errorNombre, setErrorNombre] = useState("");
 
   useEffect(() => {
@@ -131,6 +142,13 @@ export function Catalogo() {
         )}
       </section>
       <section className="equipo" aria-label="Tu equipo">
+        {motor && (
+          <p className="motor">
+            Potencia ({motor.origen === "wasm" ? "WebAssembly" : "JavaScript, fallback"}):{" "}
+            <strong>{potenciaCon(motor.media, equipo)}</strong> · carga {motor.cargaMs.toFixed(1)} ms
+            {motor.error && <> · motivo del fallback: {motor.error}</>}
+          </p>
+        )}
         <h3>
           {nombreEquipo || "Tu equipo"} · {equipo.length}/{MAXIMO_INTEGRANTES}
         </h3>
