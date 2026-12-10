@@ -425,7 +425,7 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** Separé el esquema en dos niveles: `equipoSchema` replica el contrato de la API (nombre e integrantes) y `esquemaParaMision` le agrega las reglas de la misión elegida con `superRefine`. Así el mismo esquema base sirve en `/equipos` y en cualquier misión, y los errores de presupuesto, roles o potencia aparecen junto a los integrantes antes de enviar, sin gastar una petición que la API rechazaría con 400. Los errores que sí llegan del servidor (401, 409, red) se muestran aparte, en `errors.root.servidor`, para no confundirlos con un campo mal escrito.
 
-**Commit:** (enlace al commit de este paso)
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/8a6729d0dffb7912e604329cc7595e8f4736658f
 
 ## Módulo 5 · APIs type-safe
 
@@ -436,15 +436,18 @@ Editor del taller: los 3 casos en verde.
 - `apps/web/lib/respuestaEquipo.ts` → type guard `esEquipo` e `interpretarEquipo` (resultado discriminado `{ ok, equipo } | { ok, error }`).
 - `apps/web/components/PanelEquipo.tsx` → valida la respuesta de `crearEquipo` antes de mostrarla y distingue formato inválido, rechazo HTTP y fallo de red.
 - `apps/web/lib/operaciones.ts` y `lib/servicios.ts` → tipos `Equipo`, `EntradaEquipo`, `ErrorApi` (status + mensaje).
+- `tests/respuestaEquipo.test.ts` → id como texto, null, campos ausentes, `Infinity`, negativos y roles no textuales.
 - Entrada rechazada: guardar sin sesión → «Error 401: Inicia sesión» (captura `5-1-formacion.png`); nombre de menos de 3 caracteres → 400.
 
 **Cómo se comprueba:**
 
 ![Rechazo de la API al guardar](capturas/5-1-formacion.png)
 
+Editor del taller: los 3 casos en verde. `npm test` incluye `tests/respuestaEquipo.test.ts`.
+
 **Decisión propia:** Valido la respuesta con un type guard en lugar de convertirla con `as`, porque TypeScript no existe en ejecución: si la API devolviera un id como texto, un `as Equipo` lo dejaría pasar y el error aparecería más adelante en la interfaz. Con `interpretarEquipo` el fallo de formato se muestra en el momento y se distingue de un rechazo HTTP o de un problema de red.
 
-**Commit:** (enlace al commit de entrega)
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/8a6729d
 
 ## Módulo 5 · GraphQL
 
