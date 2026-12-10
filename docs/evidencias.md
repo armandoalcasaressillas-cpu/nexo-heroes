@@ -281,6 +281,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** probar reglas de equipos, componentes con errores/carga y un recorrido E2E de inicio de sesión, creación y persistencia, con un caso negativo de autorización.
 
 **Dónde:**
+
 - `tests/equipo.contrato.ts` → `probarReducer(reducer)` con copia del estado para detectar mutación.
 - `tests/equipo.test.ts` → reglas de `equipoReducer` y seis reducers defectuosos que deben fallar.
 - `tests/EstadoCatalogo.test.tsx` → carga (status), error (alert + Reintentar), vacío y selección.
@@ -297,14 +298,28 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** comparo el estado con una copia tomada antes de llamar al reducer porque un reducer que hace push y devuelve una copia da el resultado correcto pero muta el original.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/a51f7bde25b00ea5b06c6d43d39977fa5ac710b4
 
 ## Módulo 4 · Meta-frameworks
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** construir la app final con Next.js y registrar una decisión de arquitectura comparándolo con otra opción; incluir rutas, layouts, error y loading.
+
+**Dónde:**
+- `apps/web/app/layout.tsx` (layout raíz con cabecera y proveedores).
+- `apps/web/app/catalogo/page.tsx` (servidor) y `apps/web/app/heroes/[id]/page.tsx` (ruta dinámica, `notFound()`).
+- `apps/web/app/loading.tsx`, `error.tsx`, `not-found.tsx`, `heroes/[id]/not-found.tsx`.
+- `apps/web/components/EnlaceHeroe.tsx` → `rutaHeroe`, `EnlaceHeroe`.
+- Decisión: `docs/decisiones/0001-nextjs-para-la-app-final.md`.
+
+**Cómo se comprueba:**
+
+![Expediente tras recargar](capturas/4-4-expediente.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** resumiendo el ADR: por qué Next.js y no Vite para la app final.
+
+**Commit:** 
 
 ## Módulo 4 · Arquitecturas de rendering
 

@@ -8,3 +8,5 @@ dist
 !.env.production
 pnpm-lock.yaml
 yarn.lock
+playwright-report
+test-results

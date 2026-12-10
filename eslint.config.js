@@ -6,7 +6,18 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   // apps/web y labs/signals tendrán su propia configuración cuando existan.
-  { ignores: ["dist", "node_modules", "apps", "labs/signals", "coverage"] },
+  {
+    ignores: [
+      "dist",
+      "node_modules",
+      "apps",
+      "labs/signals",
+      "coverage",
+      "plantillas",
+      "playwright-report",
+      "test-results",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
