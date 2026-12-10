@@ -1,12 +1,14 @@
+export type Rol = "Vanguardia" | "Control" | "Soporte";
+
 export type Heroe = {
   id: number;
   nombre: string;
-  rol: string;
+  rol: Rol;
   coste: number;
   fuerza: number;
   inteligencia: number;
   velocidad: number;
-  arte?: { retrato: string; columna: number; fila: number; columnas: number; filas: number };
+  arte?: { retrato: string; cuerpoCompleto?: string; columna: number; fila: number; columnas: number; filas: number };
 };
 
 export type Mision = {
@@ -14,5 +16,5 @@ export type Mision = {
   nombre: string;
   presupuesto: number;
   objetivo: number;
-  rolesRequeridos: string[];
+  rolesRequeridos: Rol[];
 };
