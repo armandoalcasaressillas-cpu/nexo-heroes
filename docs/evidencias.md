@@ -134,14 +134,28 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** use ?? y no || porque un presupuesto 0 es válido; y el fixture va con import dinámico para que no pese en el bundle normal: solo se descarga al probar el caso inválido
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/c566fef95600501d6c7235a4b6d9ecb31d26df9b
 
 ## Módulo 3 · Funciones síncronas y asíncronas
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** puntuación síncrona y carga asíncrona con Promise.all, AbortController, manejo de errores y reintento; demostrar una petición cancelada.
+
+**Dónde:**
+- `packages/dominio/resumir.ts` → `potenciaTotal` (síncrona).
+- `packages/dominio/cargar.ts` → `cargarJSON` (response.ok + signal), `cargarPaginas` (Promise.all), `conReintento`.
+- `labs/vite/src/App.tsx` → `obtenerCatalogo` (Promise.all de héroes y misiones), `controladorRef.current?.abort("usuario")` en el botón Cancelar.
+
+**Cómo se comprueba:**
+
+![Petición cancelada en Network](capturas/3-1-cancelada.png)
+
+![Páginas en paralelo](capturas/3-1-paralelo.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** con Reintento no reintenta una cancelación porque si el usuario canceló, volver a pedir los datos sería ignorarlo; o por qué las páginas 2 y 3 van en paralelo y no una tras otra.
+
+**Commit:** 
 
 ## Módulo 4 · Hooks desde cero
 

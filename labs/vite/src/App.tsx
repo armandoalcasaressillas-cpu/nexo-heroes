@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Heroe, Mision, Rol } from "../../../packages/dominio/tipos";
 import { filtrarPorNombre, filtrarPorRol } from "../../../packages/dominio/filtrar";
 import { cumpleRequisitos, resumirEquipo } from "../../../packages/dominio/resumir";
 import { textoEtiqueta } from "../../../packages/dominio/etiqueta";
+import { cargarPaginas, conReintento } from "../../../packages/dominio/cargar";
 import { MAXIMO_EQUIPO, reclutar, retirar, sumarCreditos } from "../../../packages/dominio/reclutar";
 import  {type EstadoCarga, cargando, fallo, listo, estaListo, validarCatalogo, validarMisiones } from "../../../packages/dominio/estado";
 import { TarjetaHeroe } from "./TarjetaHeroe";
@@ -16,9 +17,12 @@ async function obtenerCatalogo(signal: AbortSignal): Promise<unknown> {
     const modulo = await import("./fixtures/catalogo-invalido.json");
     return modulo.default;
   }
-  const r = await fetch(API + "/catalogo", { signal });
-  if (!r.ok) throw new Error("No pudimos cargar los héroes");
-  return r.json(); // se trata como unknown hasta pasar por Zod
+  // Héroes (3 páginas) y misiones se piden en paralelo con Promise.all.
+  const [heroes, misiones] = await Promise.all([
+    cargarPaginas<unknown>(API + "/heroes", signal),
+    cargarPaginas<unknown>(API + "/misiones", signal),
+  ]);
+  return { heroes, misiones }; // sigue siendo unknown hasta pasar por Zod
 }
 
 export function App() {
@@ -30,16 +34,20 @@ export function App() {
   const [busqueda, setBusqueda] = useState("");
   const [rol, setRol] = useState<Rol | "Todos">("Todos");
 
+  const controladorRef = useRef<AbortController | null>(null);
+
   useEffect(() => {
     const controller = new AbortController();
+    controladorRef.current = controller;
     setCatalogo(cargando());
-    obtenerCatalogo(controller.signal)
+    conReintento(() => obtenerCatalogo(controller.signal))
       .then(datos => {
         setCatalogo(listo(validarCatalogo(datos)));
         setMisiones(validarMisiones(datos));
       })
       .catch((e: unknown) => {
-        if (!controller.signal.aborted) setCatalogo(fallo(e instanceof Error ? e.message : String(e)));
+        if (controller.signal.reason === "usuario") setCatalogo(fallo("Carga cancelada. Puedes reintentar."));
+        else if (!controller.signal.aborted) setCatalogo(fallo(e instanceof Error ? e.message : String(e)));
       });
     return () => controller.abort();
   }, [intento]);
@@ -52,7 +60,12 @@ export function App() {
       <h1>NEXO · Central de héroes</h1>
       <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
     </header>
-    {catalogo.estado === "cargando" && <p role="status">Buscando héroes…</p>}
+    {catalogo.estado === "cargando" && (
+      <div role="status">
+        <p>Buscando héroes…</p>
+        <button type="button" onClick={() => controladorRef.current?.abort("usuario")}>Cancelar</button>
+      </div>
+    )}
     {catalogo.estado === "error" && (
       <div role="alert">
         <p>{catalogo.error}</p>
