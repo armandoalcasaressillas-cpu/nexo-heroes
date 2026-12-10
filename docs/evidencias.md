@@ -68,15 +68,28 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** (crearFiltroNombre normaliza el texto una sola vez y la flecha que devuelve lo recuerda por cierre léxico, en vez de normalizarlo de nuevo para cada héroe; y en los botones la flecha captura `opcion`, por eso cada uno filtra su propio rol sin usar this ni bind).
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/9ebedb0a7ddda56a42de478d9c23959a810152aa
 
 ## Módulo 3 · Recorrer arrays y objetos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** combinar map, filter, find, some/every y reduce para catálogo, requisitos y coste; recorrer las estadísticas de una ficha sin duplicar marcado.
 
+**Dónde:**
+- `packages/dominio/resumir.ts` → `costeTotal` (reduce), `potenciaTotal` (map + reduce), `rolesDe` (filter), `buscarHeroe` (find), `cumpleRequisitos` (every + some).
+- `labs/vite/src/TarjetaHeroe.tsx` → `ESTADISTICAS.map(...)` dibuja las tres estadísticas con un solo bloque.
+- `labs/vite/src/App.tsx` → `resumirEquipo(visibles)` en la línea de resumen.
+
+**Cómo se comprueba:**
+
+![Estadísticas y resumen](capturas/3-3-estadisticas.png)
+
+![Resumen al filtrar](capturas/3-3-filtro.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:**  por qué se redondea la suma y no cada media, con el caso de Bruma y Eco: 77.33 + 68 = 145.33 → 145.
+
+**Commit:** 
 ## Módulo 3 · Spread y rest
 
 Archivo y símbolo:
