@@ -564,9 +564,20 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 ## Módulo 6 · Despliegue en producción
 
-**Estado:** ausente en esta entrega.
+**Requisito:** publicar el frontend con HTTPS y la URL de la API docente configurada por entorno; verificar rutas directas, inicio de sesión y guardado; procedimiento de rollback y prueba de humo; sin backend propio.
 
-**Pendiente:** paso 28 (Vercel con Root Directory `apps/web`, `NEXT_PUBLIC_NEXO_API`, prueba de humo, rollback y `docs/despliegue.md`).
+**Dónde:**
+
+- `scripts/comprobarPublicacion.ts` → `comprobarPublicacion(frontend, api)`: consulta `{frontend}/catalogo` y `{api}/salud` en paralelo, normaliza barras, `null` si falla la red y `lista` solo con 200/200.
+- `scripts/verificar.ts` → ejecuta la prueba de humo con la URL real (`npx tsx scripts/verificar.ts https://…`).
+- `docs/despliegue.md` → URL de producción, commit desplegado, configuración de Vercel (Root Directory `apps/web`, `NEXT_PUBLIC_NEXO_API`), comprobación manual y ensayo de rollback.
+- `apps/web/lib/config.ts` → `API_NEXO` sale de `NEXT_PUBLIC_NEXO_API`.
+
+**Cómo se comprueba:** salida de `scripts/verificar.ts` con la URL de Vercel (`lista: true`) registrada en `docs/despliegue.md`. Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** La prueba de humo corre con Node y no desde la app, porque así no depende del CORS ni de que el propio frontend funcione para poder informar que está caído; consulta las dos URLs en paralelo y registra `null` cuando falla la red, de modo que si el frontend no responde igual se sabe si la API docente está bien. Para revertir uso «Promote to Production» de un despliegue anterior en Vercel, que no vuelve a construir y por eso es lo más rápido ante un error en producción.
+
+**Commit:** (enlace al commit de este paso)
 
 ## Módulo 6 · Profesionalización frontend
 
