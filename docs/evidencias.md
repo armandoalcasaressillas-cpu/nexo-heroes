@@ -378,14 +378,26 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** Después de cada creación, edición o borrado vuelvo a pedir la lista a la API en lugar de modificar la lista local, porque el servidor recalcula coste, potencia y roles y puede rechazar el cambio; así la pantalla siempre muestra lo que realmente quedó guardado, a cambio de una petición extra. Al editar una asignación uso PATCH cuando solo cambia la misión y PUT cuando cambia el equipo, para enviar únicamente lo necesario y reservar el reemplazo completo para cuando de verdad cambia el recurso.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/0a00d4c5e33fc5d26b2f5827cbfe67b1734a114e
 ## Módulo 5 · Autenticación y autorización
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** registrarUsuario, iniciarSesion, obtenerUsuarioActual y cerrarSesion con las rutas /auth; integrarlos con formularios y Context; comprobar carga, errores y cierre de sesión.
 
+**Dónde:**
+- `apps/web/lib/autenticacion.ts` → los cuatro métodos, tipos `Credenciales`, `Usuario`, `Sesion` y validación `esSesion`/`esUsuario`.
+- `apps/web/context/sesion.tsx` → `SesionProveedor` (token en memoria, confirmación con /auth/me, 401 limpia la sesión, descarta respuestas de una sesión cerrada).
+- `apps/web/components/FormularioAcceso.tsx` → Ingresar / Crear cuenta con carga y errores.
+- `apps/web/components/Cabecera.tsx` → `salir()` con reintento si falla la red.
+- `apps/web/components/FormularioMision.tsx` y `lib/misiones.ts` → 403 para operador.
+- `scripts/probar-autorizacion.ts` → 403, 404 de equipo ajeno y 401 con token revocado.
+
+**Cómo se comprueba:**
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** El botón Salir solo limpia la sesión cuando la API confirma el cierre (204) o cuando el token ya no es válido (401); si la petición no llega por un fallo de red, mantengo la sesión y muestro «Reintentar salir», porque dar por cerrada una sesión cuyo token sigue activo en el servidor sería engañar al usuario. Además, el rol que muestra la interfaz se confirma con /auth/me y nunca se elige en el frontend: ocultar el enlace de coordinación es solo comodidad, y la prueba del script demuestra que la API responde 403 aunque un operador intente publicar.
+
+**Commit:** 
 ## Módulo 5 · Formularios complejos
 
 Archivo y símbolo:
