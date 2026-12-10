@@ -12,6 +12,7 @@ import type { DatosEquipo } from "../lib/formulario";
 import { esquemaParaMision } from "../lib/esquemaMision";
 import type { Heroe, Mision } from "../../../packages/dominio/tipos";
 import { costeTotal, potenciaTotal } from "../../../packages/dominio/resumir";
+import { normalizarIds } from "../../../packages/dominio/normalizarIds";
 
 type Props = {
   misionId: number;
@@ -28,6 +29,23 @@ export function PanelEquipo({ misionId, mision, heroes }: Props) {
   const [guardado, setGuardado] = useState<Equipo | null>(null);
   const [asignacion, setAsignacion] = useState<{ tipo: "ok" | "error"; texto: string } | null>(null);
   const [asignando, setAsignando] = useState(false);
+  const [importacion, setImportacion] = useState("");
+
+  // Paso 26: importar una selección pegada como JSON (por ejemplo [2, 9]). normalizarIds
+  // descarta lo que no es un ID válido; el formulario sigue validando con Zod aparte.
+  function importar(texto: string) {
+    let valor: unknown;
+    try {
+      valor = JSON.parse(texto);
+    } catch {
+      setImportacion("No es JSON válido. Ejemplo: [2, 9]");
+      return;
+    }
+    const validos = normalizarIds(valor).filter(id => heroes.some(h => h.id === id));
+    despachar({ tipo: "vaciar" });
+    validos.forEach(id => despachar({ tipo: "añadir", id }));
+    setImportacion(`Importados: ${validos.join(", ") || "ninguno"} (máximo 4)`);
+  }
 
   // Mutación GraphQL asignarEquipo con el equipo recién guardado y esta misión.
   async function asignar() {
@@ -98,6 +116,23 @@ export function PanelEquipo({ misionId, mision, heroes }: Props) {
         Presupuesto {costeTotal(integrantes)} / {mision.presupuesto} · Potencia {potenciaTotal(integrantes)} /{" "}
         {mision.objetivo} · Roles: {mision.rolesRequeridos.join(" + ")}
       </p>
+
+      <details className="importar">
+        <summary>Importar selección</summary>
+        <label>
+          IDs en JSON
+          <input
+            placeholder="[2, 9]"
+            onKeyDown={e => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                importar(e.currentTarget.value);
+              }
+            }}
+          />
+        </label>
+        {importacion && <p role="status">{importacion}</p>}
+      </details>
 
       <form onSubmit={handleSubmit(enviar)} noValidate>
         <label>

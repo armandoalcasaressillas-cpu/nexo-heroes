@@ -534,6 +534,7 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 - `docs/ia.md` → tres usos (EstadoCarga + Zod, lint de set-state-in-effect, 204 en el CRUD) y la sugerencia rechazada.
 - `packages/dominio/normalizarIds.ts` → corrección de la propuesta `valor.map(Number).filter(Boolean)`.
 - `tests/normalizarIds.test.ts` → caso del enunciado y un caso que demuestra que la propuesta de IA falla.
+- `apps/web/components/PanelEquipo.tsx` → `importar`: valida con `normalizarIds` una selección pegada como JSON en «Importar selección».
 
 **Cómo se comprueba:** `npm test` incluye `tests/normalizarIds.test.ts`.
 

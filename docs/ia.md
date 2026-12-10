@@ -30,3 +30,4 @@ usan variables de entorno escritas solo en la terminal.
 - **Por qué la rechacé:** convierte `"2"` y `true` en IDs válidos, acepta `-3` y `1.5`, no quita duplicados y lanza si `valor` no es un array. Con `[2,"2",0,-3,1.5,true,2,9]` devuelve `[2,2,-3,1.5,1,2,9]` en vez de `[2,9]`.
 - **Corrección:** `packages/dominio/normalizarIds.ts` (solo enteros positivos de tipo number, `Set` para duplicados, sin mutar).
 - **Prueba:** `tests/normalizarIds.test.ts` incluye un caso que demuestra que la propuesta falla.
+- **Uso en la app:** «Importar selección» en el panel de `/formacion/[id]` (`apps/web/components/PanelEquipo.tsx` → `importar`): pegar `[2, "2", 0, -3, 1.5, true, 2, 9]` recluta solo a los héroes 2 y 9. El formulario del equipo sigue validando con Zod aparte: `normalizarIds` no oculta sus errores.
