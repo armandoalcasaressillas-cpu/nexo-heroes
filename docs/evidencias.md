@@ -111,14 +111,30 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** por qué reclutar devuelve el mismo array cuando no hay cambio en vez de lanzar un error, o por qué usé la forma `setEquipo(actual => …)` en vez de `setEquipo(reclutar(equipo, h))`.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/ddc122a7be9e4195725ede2bd5cdfddd73f59289
 
 ## Módulo 3 · JavaScript moderno
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** módulos ES, destructuring, optional chaining, nullish coalescing y un import dinámico con propósito verificable.
+
+**Dónde:**
+- `packages/dominio/etiqueta.ts` → `etiquetaMision` (`?.`, `??`, destructuring) y `textoEtiqueta`.
+- `packages/dominio/estado.ts` → `validarMisiones` (`misiones ?? []`).
+- `labs/vite/src/App.tsx` → selector de misión, `misiones.map(({ id, nombre }) => …)` e `import("./fixtures/catalogo-invalido.json")` en `obtenerCatalogo`.
+
+**Cómo se comprueba:**
+
+![Sin misión / 100](capturas/3-6-sin-mision.png)
+
+![Requisitos de la misión](capturas/3-6-requisitos.png)
+
+![Chunk separado del import dinámico](capturas/3-6-import-dinamico.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** use ?? y no || porque un presupuesto 0 es válido; y el fixture va con import dinámico para que no pese en el bundle normal: solo se descarga al probar el caso inválido
+
+**Commit:** 
 
 ## Módulo 3 · Funciones síncronas y asíncronas
 

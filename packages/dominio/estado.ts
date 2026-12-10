@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Heroe } from "./tipos";
+import type { Heroe, Mision } from "./tipos";
 
 // ── 1. Unión discriminada + genérico ─────────────────────────────────────
 // Un solo valor describe la carga. La propiedad `estado` es el discriminante:
@@ -56,4 +56,19 @@ export function validarCatalogo(datos: unknown): Heroe[] {
     throw new Error(`Catálogo inválido en ${ruta}: ${primero?.message ?? "formato inesperado"}`);
   }
   return resultado.data.heroes;
+}
+// Misiones del catálogo. Si el JSON no trae misiones (por ejemplo el fixture), devuelve [].
+export const misionSchema = z.object({
+  id: z.number().int().positive(),
+  nombre: z.string(),
+  presupuesto: z.number().int().min(0),
+  objetivo: z.number().int().min(0),
+  rolesRequeridos: z.array(z.enum(["Vanguardia", "Control", "Soporte"])),
+  lugarId: z.number().int().positive().optional(),
+  descripcion: z.string().optional(),
+}) satisfies z.ZodType<Mision>;
+
+export function validarMisiones(datos: unknown): Mision[] {
+  const resultado = z.object({ misiones: z.array(misionSchema).optional() }).safeParse(datos);
+  return resultado.success ? (resultado.data.misiones ?? []) : [];
 }
