@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import type { Heroe } from "../../../packages/dominio/tipos";
+import type { Heroe, Rol } from "../../../packages/dominio/tipos";
+import { filtrarPorNombre, filtrarPorRol } from "../../../packages/dominio/filtrar";
 import  {type EstadoCarga, cargando, fallo, listo, estaListo, validarCatalogo } from "../../../packages/dominio/estado";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 
@@ -21,6 +22,8 @@ export function App() {
   const [catalogo, setCatalogo] = useState<EstadoCarga<Heroe[]>>(cargando());
   const [intento, setIntento] = useState(0);
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
+  const [busqueda, setBusqueda] = useState("");
+  const [rol, setRol] = useState<Rol | "Todos">("Todos");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -48,13 +51,27 @@ export function App() {
         <button onClick={() => setIntento(n => n + 1)}>Reintentar</button>
       </div>
     )}
-    {estaListo(catalogo) && <>
-      <h2>{catalogo.datos.length} héroes disponibles</h2>
+    {estaListo(catalogo) && (() => {
+      const visibles = filtrarPorRol(filtrarPorNombre(catalogo.datos, busqueda), rol);
+      return <>
+      <h2>{visibles.length} de {catalogo.datos.length} héroes</h2>
+      <div className="filtros">
+        <label>
+          Buscar agente
+          <input type="search" value={busqueda} placeholder="Nombre…" onChange={e => setBusqueda(e.target.value)} />
+        </label>
+        <div role="group" aria-label="Filtrar por rol">
+          {(["Todos", "Vanguardia", "Control", "Soporte"] as const).map(opcion => (
+            <button key={opcion} type="button" aria-pressed={rol === opcion} onClick={() => setRol(opcion)}>{opcion}</button>
+          ))}
+        </div>
+      </div>
       <p role="status" aria-live="polite">
         {seleccionado ? <>Héroe seleccionado: <strong>{seleccionado.nombre}</strong></> : "Aún no has reclutado a ningún héroe."}
       </p>
       <div className="catalogo">
-        {catalogo.datos.map(heroe => (
+        {visibles.length === 0 && <p>Ningún héroe coincide con «{busqueda}».</p>}
+        {visibles.map(heroe => (
           <TarjetaHeroe
             key={heroe.id}
             heroe={heroe}
@@ -63,6 +80,7 @@ export function App() {
           />
         ))}
       </div>
-    </>}
+      </>;
+    })()}
   </main>;
 }
