@@ -471,9 +471,24 @@ Editor del taller: los 3 casos en verde. Sin sesión, la mutación responde HTTP
 
 ## Módulo 4 · Reactividad y signals
 
-**Estado:** ausente en esta entrega.
+**Requisito:** laboratorio aislado con signals para presupuesto y potencia derivados; compararlo con React midiendo actualizaciones y explicar dónde conviene cada enfoque.
 
-**Pendiente:** paso 23 (`labs/signals/src/presupuesto.ts` con `crearPresupuesto` y comparación con el Context del proyecto).
+**Dónde:**
+
+- `labs/signals/src/presupuesto.ts` → `crearPresupuesto(limite)`: `costes` (signal), `disponible` (computed), `añadir` y `retirar` sin mutar; cada llamada es independiente.
+- `labs/signals/src/App.tsx` → `PanelSignals` (`useSignals`, `potenciaSignal` con computed) frente a `PanelReact` (useState + valores derivados en el render), con contadores de renders y un botón «Re-renderizar App».
+
+**Cómo se comprueba:**
+
+![Comparación de renders: signals frente a React](capturas/4-5-signals.png)
+
+Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`, `añadir(30)` → disponible 45; `retirar(0)` → 70.
+
+**Medición:** con la misma secuencia de clics, ambos paneles se vuelven a dibujar una vez por cambio de su propio estado; al pulsar «Re-renderizar App», el panel React se dibuja de nuevo junto con su padre, mientras que el panel de signals solo depende de las señales que lee. Los valores exactos están en la captura.
+
+**Decisión propia:** Para el proyecto mantengo Context + reducer, porque el equipo lo comparten varias pantallas de Next.js y el reducer ya está probado; las señales convienen cuando hay valores derivados que cambian muy seguido (presupuesto y potencia mientras se recluta) y se quiere que solo se actualice lo que los lee, sin `useEffect` para sincronizar ni `useMemo` para evitar recálculos. La contrapartida es una dependencia más y un modelo distinto al de React que el equipo tiene que aprender.
+
+**Commit:** (enlace al commit de este paso)
 
 ## Módulo 6 · WebAssembly
 
