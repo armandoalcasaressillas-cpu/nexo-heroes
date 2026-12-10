@@ -451,11 +451,23 @@ Editor del taller: los 3 casos en verde. `npm test` incluye `tests/respuestaEqui
 
 ## Módulo 5 · GraphQL
 
-**Requisito:** consultar misión, lugar y héroes con variables y ejecutar la mutación autenticada para asignar equipo; manejar `errors`.
+**Requisito:** consumir el endpoint GraphQL de la docente: consultar misión, lugar y héroes con variables y ejecutar la mutación autenticada para asignar equipo; manejar `errors`.
 
-**Estado:** ausente en esta entrega.
+**Dónde:**
 
-**Pendiente:** paso 22 (`apps/web/lib/consultas.ts` con `consultarMision` y `asignarEquipo`). Mientras tanto, la asignación se hace por REST con `crearAsignacion` en `/equipos`.
+- `apps/web/lib/consultas.ts` → `consultarMision(id)` (variable `id: Int!`) y `asignarEquipo(token, input)` (variable `input: AsignarInput!`, Bearer token); `ejecutar` rechaza cuando llega `errors` aunque el HTTP sea 200, conservando `extensions.status`.
+- `apps/web/components/BriefingMision.tsx` → muestra nombre, lugar y héroes sugeridos en `/formacion/[id]`, con carga, error y Reintentar.
+- `apps/web/components/PanelEquipo.tsx` → botón «Asignar a esta misión» (mutación) tras guardar el equipo; error con «Reintentar asignar».
+
+**Cómo se comprueba:**
+
+![Briefing consultado por GraphQL](capturas/5-3-graphql.png)
+
+Editor del taller: los 3 casos en verde. Sin sesión, la mutación responde HTTP 200 con `errors[0].extensions.status = 401` («Inicia sesión») y la interfaz lo muestra como error, no como éxito.
+
+**Decisión propia:** En GraphQL no basta con revisar `response.ok`: la API responde 200 incluso cuando la operación falla y pone el problema en `errors`. Por eso reviso primero `errors` y lanzo un Error con su mensaje y el `extensions.status`, de modo que un 401 por GraphQL limpia la sesión igual que un 401 por REST. La consulta de la misión es pública y la uso solo para el briefing; los héroes que devuelve son sugerencias por rol, no un equipo asignado.
+
+**Commit:** (enlace al commit de este paso)
 
 ## Módulo 4 · Reactividad y signals
 

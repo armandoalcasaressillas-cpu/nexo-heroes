@@ -7,6 +7,7 @@ import { useEquipo } from "../context/equipo";
 import { useSesion } from "../context/sesion";
 import { crearEquipo, type Equipo, type ErrorApi } from "../lib/servicios";
 import { interpretarEquipo } from "../lib/respuestaEquipo";
+import { asignarEquipo, type ErrorGraphQL } from "../lib/consultas";
 import type { DatosEquipo } from "../lib/formulario";
 import { esquemaParaMision } from "../lib/esquemaMision";
 import type { Heroe, Mision } from "../../../packages/dominio/tipos";
@@ -25,6 +26,25 @@ export function PanelEquipo({ misionId, mision, heroes }: Props) {
   const { ids, despachar } = useEquipo();
   const { sesion, limpiarSesion } = useSesion();
   const [guardado, setGuardado] = useState<Equipo | null>(null);
+  const [asignacion, setAsignacion] = useState<{ tipo: "ok" | "error"; texto: string } | null>(null);
+  const [asignando, setAsignando] = useState(false);
+
+  // Mutación GraphQL asignarEquipo con el equipo recién guardado y esta misión.
+  async function asignar() {
+    if (!guardado || !sesion) return;
+    setAsignando(true);
+    setAsignacion(null);
+    try {
+      const a = await asignarEquipo(sesion.token, { equipoId: guardado.id, misionId });
+      setAsignacion({ tipo: "ok", texto: `Asignación ${a.id} creada: equipo ${a.equipoId} → misión ${a.misionId}` });
+    } catch (e) {
+      const error = e as ErrorGraphQL;
+      if (error.status === 401) limpiarSesion();
+      setAsignacion({ tipo: "error", texto: `${error.status ? `Error ${error.status}: ` : ""}${error.message}` });
+    } finally {
+      setAsignando(false);
+    }
+  }
   const esquema = useMemo(() => esquemaParaMision(heroes, mision), [heroes, mision]);
 
   const {
@@ -43,7 +63,7 @@ export function PanelEquipo({ misionId, mision, heroes }: Props) {
     setValue("integrantes", ids, { shouldValidate: isSubmitted });
   }, [ids, setValue, isSubmitted]);
 
-  const integrantes = ids.map((id) => heroes.find((h) => h.id === id)).filter((h): h is Heroe => h !== undefined);
+  const integrantes = ids.map(id => heroes.find(h => h.id === id)).filter((h): h is Heroe => h !== undefined);
 
   // Solo se llama con datos que pasaron Zod (success: true).
   async function enviar(datos: DatosEquipo) {
@@ -82,7 +102,11 @@ export function PanelEquipo({ misionId, mision, heroes }: Props) {
       <form onSubmit={handleSubmit(enviar)} noValidate>
         <label>
           Nombre del equipo
-          <input {...register("nombre")} aria-invalid={errors.nombre ? true : undefined} aria-describedby="error-nombre" />
+          <input
+            {...register("nombre")}
+            aria-invalid={errors.nombre ? true : undefined}
+            aria-describedby="error-nombre"
+          />
         </label>
         {errors.nombre && (
           <p id="error-nombre" className="error-campo">
@@ -93,7 +117,7 @@ export function PanelEquipo({ misionId, mision, heroes }: Props) {
         <fieldset aria-describedby="error-integrantes">
           <legend>Integrantes</legend>
           {integrantes.length === 0 && <p>Recluta héroes en la lista.</p>}
-          {integrantes.map((h) => (
+          {integrantes.map(h => (
             <div key={h.id} className="integrante">
               <span>
                 {h.nombre} · {h.rol} · {h.coste} cr.
@@ -120,6 +144,12 @@ export function PanelEquipo({ misionId, mision, heroes }: Props) {
           Equipo guardado: {guardado.nombre} (id {guardado.id}) · coste {guardado.coste} · potencia {guardado.potencia}
         </p>
       )}
+      {guardado && (
+        <button type="button" onClick={asignar} disabled={asignando}>
+          {asignando ? "Asignando…" : asignacion?.tipo === "error" ? "Reintentar asignar" : "Asignar a esta misión"}
+        </button>
+      )}
+      {asignacion && <p role={asignacion.tipo === "ok" ? "status" : "alert"}>{asignacion.texto}</p>}
       {errors.root?.servidor && <p role="alert">{errors.root.servidor.message}</p>}
     </aside>
   );
