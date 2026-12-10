@@ -5,9 +5,7 @@ import type { Heroe, Mision } from "./tipos";
 // Un solo valor describe la carga. La propiedad `estado` es el discriminante:
 // según su valor, TypeScript sabe qué otras propiedades existen.
 export type EstadoCarga<T> =
-  | { estado: "cargando" }
-  | { estado: "error"; error: string }
-  | { estado: "listo"; datos: T };
+  { estado: "cargando" } | { estado: "error"; error: string } | { estado: "listo"; datos: T };
 
 // Ayudantes para crear cada variante sin repetir literales.
 export const cargando = <T>(): EstadoCarga<T> => ({ estado: "cargando" });

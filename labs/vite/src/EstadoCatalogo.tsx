@@ -1,9 +1,15 @@
 import React from "react";
-export type Props = { estado: "cargando" | "error" | "listo"; heroes: {id:number; nombre:string}[]; error?:string; onReintentar:()=>void; onSeleccionar:(id:number)=>void };
+export type Props = {
+  estado: "cargando" | "error" | "listo";
+  heroes: { id: number; nombre: string }[];
+  error?: string;
+  onReintentar: () => void;
+  onSeleccionar: (id: number) => void;
+};
 
 // Componente de presentación: no carga nada, solo dibuja el estado que recibe.
 // Así se reutiliza con datos reales o con props inventadas para probar cada caso.
-export function EstadoCatalogo(props: Props) {
+export function EstadoCatalogo(props: Props): React.ReactElement {
   if (props.estado === "cargando") {
     return <p role="status">Cargando héroes…</p>;
   }
@@ -12,7 +18,9 @@ export function EstadoCatalogo(props: Props) {
     return (
       <div role="alert">
         <p>{props.error}</p>
-        <button type="button" onClick={props.onReintentar}>Reintentar</button>
+        <button type="button" onClick={props.onReintentar}>
+          Reintentar
+        </button>
       </div>
     );
   }
@@ -28,7 +36,9 @@ export function EstadoCatalogo(props: Props) {
     <ul className="estado-catalogo">
       {props.heroes.map(heroe => (
         <li key={heroe.id}>
-          <button type="button" onClick={() => props.onSeleccionar(heroe.id)}>{heroe.nombre}</button>
+          <button type="button" onClick={() => props.onSeleccionar(heroe.id)}>
+            {heroe.nombre}
+          </button>
         </li>
       ))}
     </ul>

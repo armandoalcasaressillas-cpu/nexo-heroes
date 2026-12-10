@@ -35,7 +35,9 @@ export function DemoEstados() {
       <div className="demo-estados__vista">
         <EstadoCatalogo {...props} />
       </div>
-      <p aria-live="polite"><small>{mensaje}</small></p>
+      <p aria-live="polite">
+        <small>{mensaje}</small>
+      </p>
     </section>
   );
 }

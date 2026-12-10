@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { cargarPaginas, conReintento } from "../../../packages/dominio/cargar";
-import { type EstadoCarga, cargando, fallo, listo, validarCatalogo, validarMisiones } from "../../../packages/dominio/estado";
-import type { Heroe, Mision } from "../../../packages/dominio/tipos";
+import { cargarPaginas, conReintento } from "@dominio/cargar";
+import { type EstadoCarga, cargando, fallo, listo, validarCatalogo, validarMisiones } from "@dominio/estado";
+import type { Heroe, Mision } from "@dominio/tipos";
 
 // Con ?fixture=invalido usa un JSON local con un coste escrito como texto (paso 3).
 async function obtenerCatalogo(url: string, signal: AbortSignal): Promise<unknown> {
@@ -28,7 +28,8 @@ export function useCatalogo(url: string) {
   useEffect(() => {
     const controller = new AbortController();
     controladorRef.current = controller;
-    setCatalogo(cargando());
+    // No se llama setCatalogo(cargando()) aquí: el estado inicial ya es "cargando" y
+    // reintentar() lo pone antes de volver a pedir. Así el efecto solo sincroniza con la red.
     conReintento(() => obtenerCatalogo(url, controller.signal))
       .then(datos => {
         setCatalogo(listo(validarCatalogo(datos)));
@@ -43,7 +44,11 @@ export function useCatalogo(url: string) {
     return () => controller.abort("desmontado");
   }, [url, intento]);
 
-  const reintentar = useCallback(() => setIntento(n => n + 1), []);
+  // El cambio a "cargando" ocurre en el evento (clic), no dentro del efecto.
+  const reintentar = useCallback(() => {
+    setCatalogo(cargando());
+    setIntento(n => n + 1);
+  }, []);
   const cancelar = useCallback(() => controladorRef.current?.abort("usuario"), []);
 
   return { catalogo, misiones, reintentar, cancelar };

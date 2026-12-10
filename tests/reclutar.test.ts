@@ -3,7 +3,13 @@ import { reclutar, retirar, sumarCreditos } from "../packages/dominio/reclutar";
 import type { Heroe } from "../packages/dominio/tipos";
 
 const heroe = (id: number, coste = 20): Heroe => ({
-  id, nombre: `H${id}`, rol: "Control", coste, fuerza: 50, inteligencia: 50, velocidad: 50,
+  id,
+  nombre: `H${id}`,
+  rol: "Control",
+  coste,
+  fuerza: 50,
+  inteligencia: 50,
+  velocidad: 50,
 });
 
 describe("reclutar", () => {

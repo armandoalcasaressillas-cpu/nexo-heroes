@@ -33,6 +33,7 @@ Pendiente: importar Heroe desde packages/dominio en apps/web (paso 15) para demo
 **Requisito:** strict, estados de carga con unión discriminada, un genérico, un type guard y validación en ejecución sin usar any.
 
 **Dónde:**
+
 - `packages/dominio/estado.ts` → `EstadoCarga<T>`, `estaListo()`, `heroeSchema`, `validarCatalogo()`.
 - `labs/vite/src/App.tsx` → `useState<EstadoCarga<Heroe[]>>` y `obtenerCatalogo()`.
 - `labs/vite/src/fixtures/catalogo-invalido.json` → coste de Bruma como texto.
@@ -55,6 +56,7 @@ Pendiente: importar Heroe desde packages/dominio en apps/web (paso 15) para demo
 **Requisito:** callbacks de filtros y eventos; explicar una decisión sobre this o cierre léxico con un ejemplo del proyecto.
 
 **Dónde:**
+
 - `packages/dominio/filtrar.ts` → `filtrarPorNombre`, `filtrarPorRol`, `crearFiltroNombre` (cierre léxico).
 - `labs/vite/src/App.tsx` → `onChange={e => setBusqueda(e.target.value)}` y `onClick={() => setRol(opcion)}`.
 
@@ -75,6 +77,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** combinar map, filter, find, some/every y reduce para catálogo, requisitos y coste; recorrer las estadísticas de una ficha sin duplicar marcado.
 
 **Dónde:**
+
 - `packages/dominio/resumir.ts` → `costeTotal` (reduce), `potenciaTotal` (map + reduce), `rolesDe` (filter), `buscarHeroe` (find), `cumpleRequisitos` (every + some).
 - `labs/vite/src/TarjetaHeroe.tsx` → `ESTADISTICAS.map(...)` dibuja las tres estadísticas con un solo bloque.
 - `labs/vite/src/App.tsx` → `resumirEquipo(visibles)` en la línea de resumen.
@@ -87,14 +90,16 @@ Editor del taller: los 3 casos en verde.
 
 Editor del taller: los 3 casos en verde.
 
-**Decisión propia:**  por qué se redondea la suma y no cada media, con el caso de Bruma y Eco: 77.33 + 68 = 145.33 → 145.
+**Decisión propia:** por qué se redondea la suma y no cada media, con el caso de Bruma y Eco: 77.33 + 68 = 145.33 → 145.
 
-**Commit:** 
+**Commit:**
+
 ## Módulo 3 · Spread y rest
 
 **Requisito:** actualizar equipos sin mutar el estado y crear una función de agregación con rest, con una prueba que detecte una mutación accidental.
 
 **Dónde:**
+
 - `packages/dominio/reclutar.ts` → `reclutar` (spread), `retirar` (filter), `sumarCreditos(...costes)` (rest).
 - `labs/vite/src/App.tsx` → `setEquipo(actual => reclutar(actual, h))` y `sumarCreditos(...equipo.map(h => h.coste))`.
 - `tests/reclutar.test.ts` → caso «no muta el equipo original» con `Object.freeze`.
@@ -118,6 +123,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** módulos ES, destructuring, optional chaining, nullish coalescing y un import dinámico con propósito verificable.
 
 **Dónde:**
+
 - `packages/dominio/etiqueta.ts` → `etiquetaMision` (`?.`, `??`, destructuring) y `textoEtiqueta`.
 - `packages/dominio/estado.ts` → `validarMisiones` (`misiones ?? []`).
 - `labs/vite/src/App.tsx` → selector de misión, `misiones.map(({ id, nombre }) => …)` e `import("./fixtures/catalogo-invalido.json")` en `obtenerCatalogo`.
@@ -141,6 +147,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** puntuación síncrona y carga asíncrona con Promise.all, AbortController, manejo de errores y reintento; demostrar una petición cancelada.
 
 **Dónde:**
+
 - `packages/dominio/resumir.ts` → `potenciaTotal` (síncrona).
 - `packages/dominio/cargar.ts` → `cargarJSON` (response.ok + signal), `cargarPaginas` (Promise.all), `conReintento`.
 - `labs/vite/src/App.tsx` → `obtenerCatalogo` (Promise.all de héroes y misiones), `controladorRef.current?.abort("usuario")` en el botón Cancelar.
@@ -162,6 +169,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** estado, efectos con limpieza, useReducer, Context y un hook propio; justificar cualquier memoización mediante medición.
 
 **Dónde:**
+
 - `labs/vite/src/useCatalogo.ts` → hook propio `useCatalogo(url)`: `useState`, `useEffect` con `return () => controller.abort()`, `reintentar`, `cancelar`.
 - `labs/vite/src/Catalogo.tsx` → usa el hook; se desmonta con el botón «Ocultar catálogo» de `App.tsx`.
 - (Paso 10) `useReducer` + Context para el equipo.
@@ -183,6 +191,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** gestionar el equipo con Context + reducer y separar estado remoto, local y URL; mantener consistencia al guardar, eliminar o recargar.
 
 **Dónde:**
+
 - `packages/dominio/equipoReducer.ts` → `equipoReducer` (añadir, retirar, vaciar sin mutar).
 - `labs/vite/src/EquipoContext.tsx` → `EquipoProvider` (`useReducer`) y `useEquipo()`.
 - `labs/vite/src/Catalogo.tsx` → `dispatch(...)` en las tarjetas; `equipo` derivado de `ids` + catálogo.
@@ -205,6 +214,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** JSON para recursos, URLSearchParams para filtros compartibles y FormData para un formulario; documentar cómo validar cada formato y sus límites.
 
 **Dónde:**
+
 - JSON: `packages/dominio/cargar.ts` (`cargarJSON`) y `estado.ts` (`catalogoSchema`, `validarMisiones`).
 - URLSearchParams: `packages/dominio/filtros.ts` → `serializarFiltros`, `leerFiltros`; `labs/vite/src/Catalogo.tsx` → `useEffect` con `history.replaceState`.
 - FormData: `labs/vite/src/Catalogo.tsx` → `guardarNombre`.
@@ -227,6 +237,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** tokens y componentes reutilizables (tarjeta, filtros, formulario, aviso y diálogo); teclado, foco, contraste, estados vacíos y diseño a 360, 768 y 1440 px.
 
 **Dónde:**
+
 - `labs/vite/src/EstadoCatalogo.tsx` → `EstadoCatalogo` (status, alert, «Sin héroes», botones por héroe).
 - `labs/vite/src/DemoEstados.tsx` → cambia las props para ver los cuatro estados.
 - Tarjeta: `TarjetaHeroe.tsx`; filtros: `Catalogo.tsx`; formulario: «Nombre del equipo».
@@ -242,13 +253,28 @@ Editor del taller: los 3 casos en verde.
 
 **Decisión propia:** EstadoCatalogo no carga datos, solo los dibuja; por eso puedo probar los cuatro estados sin depender de la API
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/f9893955c8cf18275d3990e381c61c22349e0690
+
 ## Módulo 3 · Tooling y flujo de desarrollo
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** lint, formato, alias, scripts y variables por ambiente; .env.example sin secretos y evidencia de revisión de un PR.
+
+**Dónde:**
+- `package.json` → scripts dev, build (typecheck && vite build), typecheck, lint, format, format:check, test.
+- `eslint.config.js`, `.prettierrc.json`, `.prettierignore`.
+- Alias: `tsconfig.json` (`paths`) y `labs/vite/vite.config.ts` (`resolve.alias`) → `@dominio/*`.
+- Ambiente: `.env.example`, `.env.development`, `.env.production`; `VITE_AMBIENTE` en la cabecera de `App.tsx`.
+
+**Cómo se comprueba:**
+
+![Scripts en verde](capturas/3-8-scripts.png)
+
+
+![Revisión de PR](capturas/3-8-pr.png) — PR: https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/092aef123546172316cf7ce0e2d65fe6791581ba
+
+**Decisión propia:** el lint marcó setState dentro del efecto; lo moví al evento de reintentar en vez de desactivar la regla, y separé useEquipo de EquipoContext.tsx para que Fast Refresh funcione.
+
+**Commit:** 
 
 ## Módulo 3 · Testing frontend
 

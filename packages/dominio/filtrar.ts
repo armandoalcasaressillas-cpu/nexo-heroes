@@ -1,8 +1,7 @@
 import type { Heroe, Rol } from "./tipos";
 
 // Quita tildes y mayúsculas para comparar: "CÓNDOR" y "condor" quedan iguales.
-const normalizar = (texto: string): string =>
-  texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const normalizar = (texto: string): string => texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
 // Cierre léxico: la función devuelta "recuerda" `buscado`, ya normalizado una sola vez,
 // aunque crearFiltroNombre ya haya terminado de ejecutarse.

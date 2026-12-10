@@ -37,10 +37,10 @@ npm run typecheck  # TypeScript strict
 npm run build      # build de producción
 ```
 
-| Comando       | Qué hace con el lockfile                                       | Cuándo usarlo                        |
-| ------------- | -------------------------------------------------------------- | ------------------------------------ |
-| `npm install` | Lo **crea o actualiza** si hace falta                          | Al añadir o cambiar dependencias     |
-| `npm ci`      | Lo **lee y no lo toca**; falla si no coincide con package.json | Al clonar el repo y en CI            |
+| Comando       | Qué hace con el lockfile                                       | Cuándo usarlo                    |
+| ------------- | -------------------------------------------------------------- | -------------------------------- |
+| `npm install` | Lo **crea o actualiza** si hace falta                          | Al añadir o cambiar dependencias |
+| `npm ci`      | Lo **lee y no lo toca**; falla si no coincide con package.json | Al clonar el repo y en CI        |
 
 ## Cómo se haría con pnpm y Yarn
 

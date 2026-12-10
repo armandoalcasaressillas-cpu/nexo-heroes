@@ -3,5 +3,8 @@ dist
 .next
 .env*
 !.env.example
+# Valores por ambiente sin secretos: sí se versionan. .env.local sigue ignorado.
+!.env.development
+!.env.production
 pnpm-lock.yaml
 yarn.lock
