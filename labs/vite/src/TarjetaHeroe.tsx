@@ -1,4 +1,5 @@
 import type { Heroe } from "../../../packages/dominio/tipos";
+import { ESTADISTICAS } from "../../../packages/dominio/resumir";
 
 type TarjetaHeroeProps = {
   heroe: Heroe;
@@ -27,6 +28,14 @@ export function TarjetaHeroe({ heroe, seleccionado = false, onReclutar }: Tarjet
         <small>{rol}</small>
         <h3>{nombre}</h3>
         <p>{coste} créditos</p>
+        <dl className="estadisticas">
+          {ESTADISTICAS.map(({ clave, etiqueta }) => (
+            <div key={clave}>
+              <dt>{etiqueta}</dt>
+              <dd>{heroe[clave]}</dd>
+            </div>
+          ))}
+        </dl>
         <button type="button" aria-pressed={seleccionado} onClick={() => onReclutar(heroe)}>
           {seleccionado ? "Reclutado" : "Reclutar"}
         </button>

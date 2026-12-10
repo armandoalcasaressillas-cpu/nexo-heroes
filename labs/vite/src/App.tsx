@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Heroe, Rol } from "../../../packages/dominio/tipos";
 import { filtrarPorNombre, filtrarPorRol } from "../../../packages/dominio/filtrar";
+import { resumirEquipo } from "../../../packages/dominio/resumir";
 import  {type EstadoCarga, cargando, fallo, listo, estaListo, validarCatalogo } from "../../../packages/dominio/estado";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 
@@ -53,8 +54,12 @@ export function App() {
     )}
     {estaListo(catalogo) && (() => {
       const visibles = filtrarPorRol(filtrarPorNombre(catalogo.datos, busqueda), rol);
+      const resumen = resumirEquipo(visibles);
       return <>
       <h2>{visibles.length} de {catalogo.datos.length} héroes</h2>
+      <p className="resumen">
+        Coste total: <strong>{resumen.coste}</strong> créditos · Potencia: <strong>{resumen.potencia}</strong> · Roles: {resumen.roles.length ? resumen.roles.join(", ") : "ninguno"}
+      </p>
       <div className="filtros">
         <label>
           Buscar agente
