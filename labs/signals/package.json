@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "@preact/signals-core": "^1.15.0",
+    "@preact/signals-react": "^3.13.0"
   },
   "devDependencies": {
     "@types/react": "18.3.12",

@@ -544,13 +544,23 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 ## Módulo 6 · CI/CD y DevOps
 
-**Requisito:** pipeline con instalación reproducible, lint, typecheck, pruebas y build; un fallo que bloquee y una ejecución verde; deploy vinculado.
+**Requisito:** pipeline con instalación reproducible, lint, typecheck, pruebas y build; demostrar un fallo que bloquee la integración y una ejecución verde; vincular el deploy al pipeline.
 
-**Dónde:** `.github/workflows/ci.yml` → job `verificar` (npm ci, lint, typecheck, test, build) y job `web` (build de Next.js, depende de `verificar`).
+**Dónde:** `.github/workflows/ci.yml`
 
-**Cómo se comprueba:** pestaña Actions del repositorio (enlace a la ejecución del commit de entrega).
+- Eventos `push` y `pull_request`.
+- Job `verificar` (ubuntu-latest): checkout → setup-node 22 → `npm ci` → `npm run lint` → `npm run typecheck` → `npm test -- --run` → `npm run build`, cada uno en su step; el primer fallo detiene el job.
+- Job `web` (apps/web: npm ci, lint, build de Next.js) y job `signals` (labs/signals: npm ci, build), ambos con `needs: verificar`: si la raíz falla, no se construyen.
 
-**Pendiente:** conservar una ejecución roja y vincular el despliegue de Vercel a los checks (paso 27–28).
+**Cómo se comprueba:**
+
+- Ejecución verde: (enlace a la ejecución en la pestaña Actions)
+- Ejecución roja: (enlace a la ejecución que falló; ver «Cómo provocar el fallo»)
+- Cómo provocar el fallo: cambiar en `tests/reclutar.test.ts` el valor esperado de `sumarCreditos(20, 30, 40)` a 91, hacer push → el step «Pruebas» falla y «Build» no se ejecuta; revertir y hacer push → verde.
+
+**Decisión propia:** Separé el pipeline en tres jobs y puse `needs: verificar` en los de Next.js y signals, porque si fallan las pruebas del dominio compartido no tiene sentido construir las apps que lo usan. Cada comando va en su propio step para que el registro muestre exactamente en cuál se rompió la integración; y uso `npm ci` en lugar de `npm install` para que el CI instale lo mismo que dice el lockfile y falle si el lockfile no coincide con package.json.
+
+**Commit:** (enlace al commit de este paso)
 
 ## Módulo 6 · Despliegue en producción
 

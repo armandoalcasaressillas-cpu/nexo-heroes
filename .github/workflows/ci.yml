@@ -5,6 +5,7 @@ on:
   pull_request:
 
 jobs:
+  # Raíz: laboratorio Vite, packages/dominio y pruebas. Si un paso falla, el job se detiene ahí.
   verificar:
     runs-on: ubuntu-latest
     steps:
@@ -26,6 +27,7 @@ jobs:
       - name: Build
         run: npm run build
 
+  # App Next.js: solo corre si `verificar` pasó.
   web:
     runs-on: ubuntu-latest
     needs: verificar
@@ -39,9 +41,28 @@ jobs:
           node-version: 22
       - name: Dependencias de la raíz (packages/dominio usa zod)
         run: npm ci --prefix ../..
-      - name: Instalación reproducible de apps/web
+      - name: Instalación reproducible
         run: npm ci
-      - name: Build de Next.js
+      - name: Lint
+        run: npm run lint
+      - name: Build
         run: npm run build
         env:
           NEXT_PUBLIC_NEXO_API: https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2
+
+  # Laboratorio de signals.
+  signals:
+    runs-on: ubuntu-latest
+    needs: verificar
+    defaults:
+      run:
+        working-directory: labs/signals
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalación reproducible
+        run: npm ci
+      - name: Build (incluye typecheck)
+        run: npm run build
