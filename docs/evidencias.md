@@ -260,6 +260,7 @@ Editor del taller: los 3 casos en verde.
 **Requisito:** lint, formato, alias, scripts y variables por ambiente; .env.example sin secretos y evidencia de revisión de un PR.
 
 **Dónde:**
+
 - `package.json` → scripts dev, build (typecheck && vite build), typecheck, lint, format, format:check, test.
 - `eslint.config.js`, `.prettierrc.json`, `.prettierignore`.
 - Alias: `tsconfig.json` (`paths`) y `labs/vite/vite.config.ts` (`resolve.alias`) → `@dominio/*`.
@@ -269,19 +270,34 @@ Editor del taller: los 3 casos en verde.
 
 ![Scripts en verde](capturas/3-8-scripts.png)
 
-
 ![Revisión de PR](capturas/3-8-pr.png) — PR: https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/092aef123546172316cf7ce0e2d65fe6791581ba
 
 **Decisión propia:** el lint marcó setState dentro del efecto; lo moví al evento de reintentar en vez de desactivar la regla, y separé useEquipo de EquipoContext.tsx para que Fast Refresh funcione.
 
-**Commit:** 
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/c44eae4e7b5f441298ef21bcf29cb009b98b7b62
 
 ## Módulo 3 · Testing frontend
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito:** probar reglas de equipos, componentes con errores/carga y un recorrido E2E de inicio de sesión, creación y persistencia, con un caso negativo de autorización.
+
+**Dónde:**
+- `tests/equipo.contrato.ts` → `probarReducer(reducer)` con copia del estado para detectar mutación.
+- `tests/equipo.test.ts` → reglas de `equipoReducer` y seis reducers defectuosos que deben fallar.
+- `tests/EstadoCatalogo.test.tsx` → carga (status), error (alert + Reintentar), vacío y selección.
+- `vitest.config.ts` → entorno de pruebas.
+- Pendiente: `tests/e2e/recorrido.spec.ts` (Playwright) y caso 401/403 (pasos 17–19).
+
+**Cómo se comprueba:**
+
+![24 pruebas en verde](capturas/3-9-tests.png)
+
+![Las pruebas detectan un reducer roto](capturas/3-9-tests-rojo.png)
+
+Editor del taller: los 3 casos en verde.
+
+**Decisión propia:** comparo el estado con una copia tomada antes de llamar al reducer porque un reducer que hace push y devuelve una copia da el resultado correcto pero muta el original.
+
+**Commit:** 
 
 ## Módulo 4 · Meta-frameworks
 
