@@ -178,7 +178,7 @@ Editor del taller: los 3 casos en verde.
 
 ![Cancelación al desmontar](capturas/4-2-desmontar.png)
 
-![Reintento sin recargar](capturas/4-2-reintento.png)
+![Reintento sin recargar](capturas/4-2-equipo-reintento.png)
 
 ![Equipo conservado](capturas/4-2-equipo-conservado.png)
 
@@ -467,7 +467,7 @@ Editor del taller: los 3 casos en verde. Sin sesión, la mutación responde HTTP
 
 **Decisión propia:** En GraphQL no basta con revisar `response.ok`: la API responde 200 incluso cuando la operación falla y pone el problema en `errors`. Por eso reviso primero `errors` y lanzo un Error con su mensaje y el `extensions.status`, de modo que un 401 por GraphQL limpia la sesión igual que un 401 por REST. La consulta de la misión es pública y la uso solo para el briefing; los héroes que devuelve son sugerencias por rol, no un equipo asignado.
 
-**Commit:** (enlace al commit de este paso)
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/dcbc70b
 
 ## Módulo 4 · Reactividad y signals
 
@@ -488,7 +488,7 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 **Decisión propia:** Para el proyecto mantengo Context + reducer, porque el equipo lo comparten varias pantallas de Next.js y el reducer ya está probado; las señales convienen cuando hay valores derivados que cambian muy seguido (presupuesto y potencia mientras se recluta) y se quiere que solo se actualice lo que los lee, sin `useEffect` para sincronizar ni `useMemo` para evitar recálculos. La contrapartida es una dependencia más y un modelo distinto al de React que el equipo tiene que aprender.
 
-**Commit:** (enlace al commit de este paso)
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/0e55a00
 
 ## Módulo 6 · WebAssembly
 
@@ -505,7 +505,7 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 **Decisión propia:** Uso WASM solo para la media de cada héroe y dejo el redondeo y la suma en JavaScript, con la misma fórmula que `resumir.ts`, para que las pruebas de paridad comparen exactamente lo mismo. No asumo que WASM sea más rápido: para tres sumas y una división el costo real está en descargar e instanciar el módulo, por eso la interfaz muestra el tiempo de carga; si el archivo falta o el navegador no lo admite, el fallback JavaScript da el mismo resultado y la app sigue funcionando.
 
-**Commit:** (enlace al commit de este paso)
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/95d7d20
 
 ## Módulo 6 · Performance web
 
@@ -523,7 +523,7 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 **Decisión propia:** La caché guarda la promesa y no solo el resultado, para que dos componentes que piden la misma página al mismo tiempo compartan una única petición; un error no se guarda, así el siguiente intento vuelve a pedir, y al invalidar cambio de versión para que una respuesta lenta anterior no reemplace a la nueva. Solo la uso con el catálogo público: los equipos de cada cuenta nunca pasan por esta caché, porque es memoria compartida del navegador.
 
-**Commit:** (enlace al commit de este paso)
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/cecac5b
 
 ## Módulo 6 · Desarrollo asistido por IA
 
@@ -540,7 +540,7 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 **Decisión propia:** Rechacé la propuesta de la IA para normalizar IDs porque cambiaba el contrato: convertía el texto "2" y el booleano true en IDs válidos y aceptaba negativos y decimales. En una selección importada eso significa reclutar héroes que nadie eligió; por eso solo acepto valores que ya son enteros positivos y lo dejé fijado con una prueba que falla si alguien vuelve a la versión de la IA.
 
-**Commit:** (enlace al commit de entrega)
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/99ce409
 
 ## Módulo 6 · CI/CD y DevOps
 
@@ -560,7 +560,7 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 **Decisión propia:** Separé el pipeline en tres jobs y puse `needs: verificar` en los de Next.js y signals, porque si fallan las pruebas del dominio compartido no tiene sentido construir las apps que lo usan. Cada comando va en su propio step para que el registro muestre exactamente en cuál se rompió la integración; y uso `npm ci` en lugar de `npm install` para que el CI instale lo mismo que dice el lockfile y falle si el lockfile no coincide con package.json.
 
-**Commit:** (enlace al commit de este paso)
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/65a2468
 
 ## Módulo 6 · Despliegue en producción
 
@@ -577,7 +577,7 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 **Decisión propia:** La prueba de humo corre con Node y no desde la app, porque así no depende del CORS ni de que el propio frontend funcione para poder informar que está caído; consulta las dos URLs en paralelo y registra `null` cuando falla la red, de modo que si el frontend no responde igual se sabe si la API docente está bien. Para revertir uso «Promote to Production» de un despliegue anterior en Vercel, que no vuelve a construir y por eso es lo más rápido ante un error en producción.
 
-**Commit:** (enlace al commit de este paso)
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/eda6647
 
 ## Módulo 6 · Profesionalización frontend
 
@@ -597,4 +597,4 @@ Editor del taller: los 3 casos en verde. `crearPresupuesto(100)`, `añadir(25)`,
 
 **Decisión propia:** `revisarEntrega` solo revisa la forma del índice (exactamente una evidencia por paso con ruta, símbolo y prueba), y por eso lo uso como lista de control y no como garantía: una ruta escrita no prueba que el archivo exista ni que la prueba pase. Un paso repetido lo marco como pendiente porque dos evidencias distintas para el mismo paso suelen indicar que una quedó vieja. El registro de incidencias lo mantuve con causa y solución porque varios errores (la configuración de Vercel, el `.gitignore` de Next) se repetirían en otra entrega si no quedaran escritos.
 
-**Commit:** (enlace al commit de este paso)
+**Commit:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes/commit/6b5fbb6
