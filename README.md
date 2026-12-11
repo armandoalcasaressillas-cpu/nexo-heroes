@@ -5,7 +5,7 @@ Reto 04 del curso de Frontend (Universidad de Caldas). Frontend que consume la A
 El backend, la base de datos y la autenticación del servidor son de la docente.
 
 - **Repositorio:** https://github.com/armandoalcasaressillas-cpu/nexo-heroes
-- **Producción:** pendiente (paso 28, Vercel)
+- **Producción:** https://nexo-heroes.vercel.app
 - **Evidencias:** [docs/evidencias.md](docs/evidencias.md)
 
 ## Estructura

@@ -3,7 +3,7 @@
 @import "../../../packages/estilos/semanticos.css";
 @import "../../../packages/estilos/base.css";
 
-/* Fuentes cargadas con next/font (layout.tsx) y su respaldo. */
+/* next/font crea --fuente-dm-sans y --fuente-space-grotesk en <html> */
 :root {
   --nexo-fuente-texto: var(--fuente-dm-sans), system-ui, sans-serif;
   --nexo-fuente-titulo: var(--fuente-space-grotesk), system-ui, sans-serif;
@@ -17,7 +17,7 @@
   display: flex;
   align-items: center;
   gap: var(--espacio-6);
-  padding: var(--espacio-4) max(var(--espacio-5), calc((100% - var(--ancho-max)) / 2));
+  padding: var(--espacio-4) max(var(--espacio-5), calc((100% - var(--ancho-maximo)) / 2));
   background: color-mix(in srgb, var(--color-fondo) 88%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-borde);
@@ -28,7 +28,7 @@
   font-size: var(--texto-lg);
   color: var(--color-texto);
   text-decoration: none;
-  letter-spacing: var(--interletrado-titulo);
+  letter-spacing: var(--interletra-titulo);
 }
 .cabecera-app nav {
   display: flex;
@@ -53,12 +53,12 @@
   color: var(--color-texto-suave);
 }
 .pagina {
-  max-width: var(--ancho-max);
+  max-width: var(--ancho-maximo);
   margin: 0 auto;
   padding: var(--espacio-7) var(--espacio-5);
 }
 .pie-app {
-  max-width: var(--ancho-max);
+  max-width: var(--ancho-maximo);
   margin: 0 auto;
   padding: var(--espacio-6) var(--espacio-5);
   color: var(--color-texto-tenue);
@@ -105,7 +105,7 @@
   );
 }
 .portada__texto {
-  max-width: var(--ancho-max);
+  max-width: var(--ancho-maximo);
   width: 100%;
   margin: 0 auto;
   padding: var(--espacio-7) var(--espacio-5);
@@ -148,8 +148,8 @@
   color: var(--color-texto);
   text-decoration: none;
   transition:
-    border-color var(--duracion) var(--curva),
-    transform var(--duracion) var(--curva);
+    border-color var(--duracion-media) var(--curva-nexo),
+    transform var(--duracion-media) var(--curva-nexo);
 }
 .tarjeta-mision:hover {
   border-color: var(--color-acento);
@@ -199,7 +199,7 @@
   color: var(--color-texto-tenue);
 }
 .chip {
-  background: var(--color-chip);
+  background: var(--color-superficie-activa);
   color: var(--color-texto);
   border-radius: var(--radio-sm);
   padding: 0 var(--espacio-2);
@@ -314,7 +314,7 @@ button[aria-pressed="true"] {
 }
 .error-campo,
 [role="alert"] {
-  color: var(--color-error);
+  color: var(--color-texto-peligro);
   font-size: var(--texto-sm);
 }
 [role="status"] {
@@ -355,4 +355,72 @@ button[aria-pressed="true"] {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Partes de la tarjeta de héroe que no exige el módulo. */
+.retrato-tarjeta {
+  aspect-ratio: 3 / 4;
+  background-repeat: no-repeat;
+}
+.coste-tarjeta {
+  margin: 0 0 var(--espacio-3);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+.estadisticas-tarjeta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 var(--espacio-4);
+  font-size: var(--texto-xs);
+}
+.estadisticas-tarjeta dt {
+  color: var(--color-texto-tenue);
+}
+.estadisticas-tarjeta dd {
+  margin: 0;
+  font-weight: 700;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-2) var(--espacio-4);
+}
+.boton-primario {
+  border: 0;
+  color: var(--color-sobre-acento);
+  text-decoration: none;
+  display: inline-flex;
+  gap: var(--espacio-2);
+}
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--color-superficie-elevada);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-2) var(--espacio-3);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+a {
+  color: var(--color-acento);
+}
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--espacio-4);
+}
+.kicker {
+  margin: 0 0 var(--espacio-3);
+}
+.superficie {
+  padding: var(--espacio-5);
 }

@@ -4,8 +4,8 @@ Solo se publica el frontend (`apps/web`). La API, la base de datos y la autentic
 
 ## Producción
 
-- **URL (HTTPS):** (pegar aquí la URL de Vercel)
-- **Commit desplegado:** (hash del commit que muestra Vercel en Deployments)
+- **URL (HTTPS):** https://nexo-heroes.vercel.app
+- **Commit desplegado:** 6b5fbb6 (estado Ready en Vercel)
 
 ## Configuración en Vercel
 
@@ -27,7 +27,7 @@ npx tsx scripts/verificar.ts https://TU-APP.vercel.app
 
 Resultado esperado: `{ lista: true, frontend: 200, api: 200 }`.
 
-Resultado obtenido: (pegar la salida)
+Resultado obtenido (2026-12-10): `/catalogo` 200, `/heroes/3` 200, `/formacion/1` 200 en https://nexo-heroes.vercel.app
 
 Comprobación manual en ventana privada:
 

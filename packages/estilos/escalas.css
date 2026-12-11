@@ -1,30 +1,35 @@
-/* Escalas en rem (base 16px): si la persona agranda la letra del navegador, todo crece junto. */
+/* Escalas de NEXO. Convierte px a rem dividiendo entre 16 (13px = 0.8125rem).
+   Usa rem para texto y espacios, px para radios, ms para duraciones. */
 :root {
   --texto-xs: 0.6875rem; /* 11px */
   --texto-sm: 0.8125rem; /* 13px */
   --texto-base: 1rem; /* 16px */
-  --texto-lg: 1.125rem; /* 18px */
-  --texto-titulo: clamp(1.5rem, 1.1rem + 1.6vw, 1.875rem); /* 24–30px */
-  --texto-display: clamp(2.5rem, 1.6rem + 4vw, 4.5rem); /* 40–72px */
-  --altura-linea: 1.6;
-  --altura-titulo: 1.05;
-  --interletrado-titulo: -0.03em;
-  --interletrado-kicker: 0.16em;
-
-  --espacio-1: 0.25rem;
-  --espacio-2: 0.5rem;
-  --espacio-3: 0.75rem;
-  --espacio-4: 1rem;
-  --espacio-5: 1.5rem;
-  --espacio-6: 2rem;
-  --espacio-7: 3rem;
-  --espacio-8: 4.5rem;
-
-  --radio-sm: 0.375rem;
-  --radio-md: 0.5rem;
-  --radio-lg: 0.75rem;
-  --sombra-tarjeta: 0 0.75rem 2rem rgb(0 0 0 / 0.35);
-  --ancho-max: 70rem;
-  --duracion: 0.25s;
-  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --texto-lg: 1.5rem; /* 24px */
+  --texto-titulo: clamp(1.875rem, 3vw, 2.625rem); /* entre 30px y 42px, 3vw */
+  --texto-display: clamp(3.25rem, 6vw, 5.25rem); /* entre 52px y 84px, 6vw */
+  --altura-linea: 1.6; /* sin unidad */
+  --altura-linea-titulo: 1.1; /* sin unidad */
+  --interletra-titulo: -0.04em; /* em: crece con el texto */
+  --interletra-etiqueta: 0.2em; /* em: crece con el texto */
+  --espacio-1: 0.25rem; /* 4px */
+  --espacio-2: 0.5rem; /* 8px */
+  --espacio-3: 0.75rem; /* 12px */
+  --espacio-4: 1rem; /* 16px */
+  --espacio-5: 1.5rem; /* 24px */
+  --espacio-6: 2rem; /* 32px */
+  --espacio-7: 3rem; /* 48px */
+  --espacio-8: 4rem; /* 64px */
+  --espacio-9: 5rem; /* 80px */
+  --radio-sm: 6px; /* botones pequeños */
+  --radio-md: 8px; /* campos y botones */
+  --radio-lg: 14px; /* tarjetas y paneles */
+  --radio-pildora: 999px; /* chips de rol */
+  --sombra-elevada: 0 12px 28px #0004; /* tarjeta al pasar el puntero */
+  --sombra-dialogo: 0 30px 100px #0008; /* diálogos */
+  --ancho-maximo: 1440px; /* contenedor de página */
+  --margen-pagina: 5%; /* margen lateral */
+  --duracion-rapida: 180ms; /* botones */
+  --duracion-media: 250ms; /* tarjetas */
+  --duracion-lenta: 450ms; /* cambio de vista */
+  --curva-nexo: cubic-bezier(0.22, 1, 0.36, 1); /* curva de salida suave */
 }

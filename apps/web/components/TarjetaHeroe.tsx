@@ -39,35 +39,37 @@ export function TarjetaHeroe({ heroe }: Props) {
   return (
     <article className={`${styles.tarjeta} ${enEquipo ? styles.seleccionada : ""}`}>
       {heroe.arte && (
-        <div className={styles.retrato} role="img" aria-label={heroe.nombre} style={estiloRetrato(heroe.arte)} />
+        <div className="retrato-tarjeta" role="img" aria-label={heroe.nombre} style={estiloRetrato(heroe.arte)} />
       )}
-      <small className={styles.rol}>{heroe.rol}</small>
-      <h3 className={styles.nombre}>
-        <EnlaceHeroe heroe={heroe} />
-      </h3>
-      <p className={styles.coste}>{heroe.coste} créditos</p>
-      <dl className={styles.estadisticas}>
-        {ESTADISTICAS.map(([clave, etiqueta]) => (
-          <div key={clave}>
-            <dt>{etiqueta}</dt>
-            <dd>{heroe[clave]}</dd>
-          </div>
-        ))}
-      </dl>
-      {enEquipo ? (
-        <button type="button" onClick={() => despachar({ tipo: "retirar", id: heroe.id })}>
-          Retirar
-        </button>
-      ) : (
-        <button
-          type="button"
-          className="boton-primario"
-          disabled={lleno}
-          onClick={() => despachar({ tipo: "añadir", id: heroe.id })}
-        >
-          {lleno ? "Equipo completo" : "Reclutar"}
-        </button>
-      )}
+      <div className={styles.cuerpo}>
+        <small className={styles.rol}>{heroe.rol}</small>
+        <h3 className={styles.nombre}>
+          <EnlaceHeroe heroe={heroe} />
+        </h3>
+        <p className="coste-tarjeta">{heroe.coste} créditos</p>
+        <dl className="estadisticas-tarjeta">
+          {ESTADISTICAS.map(([clave, etiqueta]) => (
+            <div key={clave}>
+              <dt>{etiqueta}</dt>
+              <dd>{heroe[clave]}</dd>
+            </div>
+          ))}
+        </dl>
+        {enEquipo ? (
+          <button type="button" onClick={() => despachar({ tipo: "retirar", id: heroe.id })}>
+            Retirar
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="boton-primario"
+            disabled={lleno}
+            onClick={() => despachar({ tipo: "añadir", id: heroe.id })}
+          >
+            {lleno ? "Equipo completo" : "Reclutar"}
+          </button>
+        )}
+      </div>
     </article>
   );
 }
