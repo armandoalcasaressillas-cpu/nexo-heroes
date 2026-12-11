@@ -13,7 +13,6 @@ export default tseslint.config(
       "apps",
       "labs/signals",
       "coverage",
-      "plantillas",
       "playwright-report",
       "test-results",
     ],

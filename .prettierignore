@@ -4,7 +4,6 @@ package-lock.json
 docs/capturas
 apps
 labs/signals
-plantillas
 tests/e2e
 playwright.config.ts
 playwright-report
